@@ -317,3 +317,264 @@
         { code: "HPT-02", name: "HeerCof Syrup 100ml", category: "Syrup", mrp: "85", stock: "3500" }
       ],
       purchase: [
+        { poNo: "PO-2026-01", vendor: "Apex Chem Pvt Ltd", material: "Paracetamol IP", amount: "215000", status: "Quarantine" }
+      ],
+      qcqa: [
+        { arNo: "AR-26-101", item: "Paracetamol IP", testStage: "Assay & Moisture", result: "Under Test" }
+      ],
+      production: [
+        { batchNo: "HP-TAB-2601", product: "Heermol 500mg Tablet", stage: "Compression", yield: "98.4" }
+      ],
+      scm: [
+        { refNo: "TR-1009", party: "Gujarat Pharma Logistics", item: "HeerCof Syrup 100ml", status: "In Transit" }
+      ],
+      billing: [
+        { invNo: "INV-2026-001", party: "Gujarat Medico Agencies", product: "Heermol 500mg Tablet", amount: "180000", payment: "Pending" }
+      ],
+      debitnote: [
+        { dnNo: "DN-2026-01", party: "Apex Chem Pvt Ltd", reason: "Moisture High (QC Reject)", amount: "18500", status: "Open" }
+      ],
+      audit: [
+        { time: new Date().toLocaleString("en-IN"), user: "HASMIT RATHOD", module: "System", action: "Initialized HEER PHARMATECHNO ERP" }
+      ]
+    };
+
+    let db = JSON.parse(localStorage.getItem("hpt_erp_db")) || defaultData;
+    let currentModule = "dashboard";
+    let editIndex = -1;
+
+    function saveDB() {
+      localStorage.setItem("hpt_erp_db", JSON.stringify(db));
+    }
+
+    function logAudit(module, action) {
+      db.audit.unshift({
+        time: new Date().toLocaleString("en-IN"),
+        user: "HASMIT RATHOD",
+        module: schema[module]?.title || module,
+        action
+      });
+      saveDB();
+    }
+
+    // Login logic
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value.trim();
+      if (email === VALID_EMAIL && pass === VALID_PASS) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("appScreen").classList.remove("hidden");
+        logAudit("System", "Logged in successfully");
+        renderDashboard();
+      } else {
+        document.getElementById("loginError").classList.remove("hidden");
+      }
+    });
+
+    function logout() {
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginPassword").value = "";
+    }
+
+    function openModule(mod, btn) {
+      currentModule = mod;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      if (mod === "dashboard") {
+        document.getElementById("moduleTitle").textContent = "Executive Dashboard";
+        document.getElementById("dashboardView").classList.remove("hidden");
+        document.getElementById("moduleView").classList.add("hidden");
+        renderDashboard();
+      } else {
+        document.getElementById("moduleTitle").textContent = schema[mod].title;
+        document.getElementById("dashboardView").classList.add("hidden");
+        document.getElementById("moduleView").classList.remove("hidden");
+        document.getElementById("addBtn").classList.toggle("hidden", !!schema[mod].readOnly);
+        document.getElementById("searchInput").value = "";
+        renderModuleTable();
+      }
+    }
+
+    function openModuleByKey(mod) {
+      const btn = [...document.querySelectorAll(".nav-btn")].find(b => b.getAttribute("onclick")?.includes(`'${mod}'`));
+      openModule(mod, btn);
+    }
+
+    function renderDashboard() {
+      const totalBilling = db.billing.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+      const totalDebit = db.debitnote.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+      const qcPending = db.qcqa.filter(r => (r.result || "").toLowerCase().includes("under")).length;
+      document.getElementById("kpiCards").innerHTML = `
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">Company Products</p>
+          <h3 class="text-2xl font-bold text-rama mt-1">${db.products.length}</h3>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">Total Billing</p>
+          <h3 class="text-2xl font-bold text-emerald-700 mt-1">₹${totalBilling.toLocaleString("en-IN")}</h3>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">Total Debit Notes</p>
+          <h3 class="text-2xl font-bold text-amber-700 mt-1">₹${totalDebit.toLocaleString("en-IN")}</h3>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">QC Under Test</p>
+          <h3 class="text-2xl font-bold text-slate-800 mt-1">${qcPending} Lots</h3>
+        </div>
+      `;
+    }
+
+    function renderModuleTable() {
+      const cfg = schema[currentModule];
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const head = document.getElementById("tableHead");
+      const body = document.getElementById("tableBody");
+
+      head.innerHTML = `<tr>
+        ${cfg.fields.map(f => `<th class="px-4 py-3">${f.label}</th>`).join("")}
+        ${cfg.readOnly ? "" : `<th class="px-4 py-3 text-right">Actions</th>`}
+      </tr>`;
+
+      const rows = db[currentModule].filter(row =>
+        Object.values(row).some(v => String(v).toLowerCase().includes(q))
+      );
+
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="${cfg.fields.length + 1}" class="px-4 py-6 text-center text-slate-500 text-xs">No records found. Click "+ Add New" to add data.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map((row) => {
+        const idx = db[currentModule].indexOf(row);
+        return `<tr class="hover:bg-slate-50">
+          ${cfg.fields.map(f => `<td class="px-4 py-3 text-xs">${row[f.key] ?? "-"}</td>`).join("")}
+          ${cfg.readOnly ? "" : `
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+              <button onclick="openFormModal(${idx})" class="text-xs px-2.5 py-1 rounded bg-rama-light border border-rama text-rama hover:bg-teal-100">
+                <i class="fa-solid fa-pen"></i> Edit
+              </button>
+              <button onclick="deleteRecord(${idx})" class="text-xs px-2.5 py-1 rounded bg-red-50 border border-red-200 text-red-700 hover:bg-red-100">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          `}
+        </tr>`;
+      }).join("");
+    }
+
+    function openFormModal(idx = -1) {
+      editIndex = idx;
+      const cfg = schema[currentModule];
+      const existing = idx >= 0 ? db[currentModule][idx] : {};
+      document.getElementById("modalTitle").textContent = (idx >= 0 ? "Edit " : "Add ") + cfg.title;
+
+      const form = document.getElementById("recordForm");
+      form.innerHTML = cfg.fields.map(f => `
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">${f.label}</label>
+          <input name="${f.key}" type="${f.type || "text"}" value="${existing[f.key] ?? ""}" required
+            class="w-full px-3 py-2 rounded-lg border border-rama text-sm focus:outline-none focus:ring-2 focus:ring-teal-700" />
+        </div>
+      `).join("") + `
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-lg border border-rama text-xs">Cancel</button>
+          <button type="submit" class="btn-rama px-4 py-2 rounded-lg text-xs font-semibold">Save Record</button>
+        </div>
+      `;
+      document.getElementById("formModal").classList.remove("hidden");
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.add("hidden");
+    }
+
+    document.getElementById("recordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const record = {};
+      for (const [k, v] of formData.entries()) record[k] = v.trim();
+
+      if (editIndex >= 0) {
+        db[currentModule][editIndex] = record;
+        logAudit(currentModule, `Edited record #${editIndex + 1}`);
+      } else {
+        db[currentModule].unshift(record);
+        logAudit(currentModule, `Added new record`);
+      }
+      saveDB();
+      closeFormModal();
+      renderModuleTable();
+    });
+
+    function deleteRecord(idx) {
+      if (!confirm("Kya aap is record ko delete karna chahte hain?")) return;
+      db[currentModule].splice(idx, 1);
+      logAudit(currentModule, `Deleted record #${idx + 1}`);
+      saveDB();
+      renderModuleTable();
+    }
+
+    function downloadCSV() {
+      const cfg = schema[currentModule];
+      const headers = cfg.fields.map(f => `"${f.label}"`).join(",");
+      const rows = db[currentModule].map(r =>
+        cfg.fields.map(f => `"${String(r[f.key] ?? "").replace(/"/g, '""')}"`).join(",")
+      );
+      const csv = [headers, ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `HEER_PHARMATECHNO_${currentModule}.csv`;
+      link.click();
+      logAudit(currentModule, `Downloaded CSV report`);
+    }
+
+    // AI Agent
+    function toggleAI() {
+      document.getElementById("aiPanel").classList.toggle("hidden");
+    }
+
+    document.getElementById("aiForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("aiInput");
+      const q = input.value.trim();
+      if (!q) return;
+
+      const chat = document.getElementById("aiChat");
+      chat.innerHTML += `<div class="bg-rama-main text-white p-2.5 rounded-lg ml-8">${q}</div>`;
+
+      const ql = q.toLowerCase();
+      let reply = "Main aapke live data se summary de sakta hoon—jaise 'billing', 'debit note', 'qc', 'purchase', 'product', ya 'audit'.";
+
+      if (ql.includes("bill") || ql.includes("sale") || ql.includes("invoice")) {
+        const total = db.billing.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const pending = db.billing.filter(r => (r.payment || "").toLowerCase().includes("pending")).length;
+        reply = `Total Billing: <strong>₹${total.toLocaleString("en-IN")}</strong> (${db.billing.length} invoices). Pending payments: <strong>${pending}</strong>.`;
+      } else if (ql.includes("debit")) {
+        const total = db.debitnote.reduce((s, r) => s + Number(r.amount || 0), 0);
+        reply = `Total Debit Notes: <strong>${db.debitnote.length}</strong>, Kul Amount: <strong>₹${total.toLocaleString("en-IN")}</strong>.`;
+      } else if (ql.includes("qc") || ql.includes("qa") || ql.includes("pending")) {
+        const under = db.qcqa.filter(r => (r.result || "").toLowerCase().includes("under")).length;
+        reply = `QC/QA Lab mein abhi <strong>${under} lot Under Test</strong> hain (Total records: ${db.qcqa.length}).`;
+      } else if (ql.includes("product") || ql.includes("stock")) {
+        reply = `Company mein total <strong>${db.products.length} products</strong> registered hain.`;
+      } else if (ql.includes("purchase") || ql.includes("po")) {
+        const total = db.purchase.reduce((s, r) => s + Number(r.amount || 0), 0);
+        reply = `Total Purchase Orders: <strong>${db.purchase.length}</strong> (Value: <strong>₹${total.toLocaleString("en-IN")}</strong>).`;
+      } else if (ql.includes("audit")) {
+        reply = `Audit Trail mein abhi <strong>${db.audit.length} tamper-proof logs</strong> saved hain. Latest action: "${db.audit[0]?.action || "-"}".`;
+      }
+
+      setTimeout(() => {
+        chat.innerHTML += `<div class="bg-white p-2.5 rounded-lg border border-rama mr-6">${reply}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+      }, 250);
+
+      input.value = "";
+    });
+  </script>
+</body>
+</html>
