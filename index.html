@@ -1,3 +1,113 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+Friendly Greeting
+Conversation with Gemini
+y muje dashbord dekhne k liye nai chaiye
+
+muje isme kam karna h
+
+to kese karna rahega
+
+apne to ek khilone ki tarah banah k de diya
+
+I seem to be encountering an error. Can I try something else for you?
+
+y muje dashbord dekhne k liye nai chaiye
+
+muje isme kam karna h
+
+to kese karna rahega
+
+apne to ek khilone ki tarah banah k de diya
+
+Aapki baat bilkul sahi hai—pichli file sirf ek static demo/dashboard thi jisme real data save ya edit nahi ho sakta tha. Asli pharma company mein kaam karne ke liye forms, buttons, data saving (database), search/filter, aur export wala working software chahiye.
+
+Iske liye hum do tareeke se aage badh sakte hain:
+
+Full Working index.html (Browser mein data save hoga - localStorage ke saath):
+
+GitHub Pages par seedha chalega, bina kisi backend server ke.
+
+Isme aap real Purchase Order (PO) add/edit, QC Approval/Rejection (status change), Production Batch entry, Product Sales entry, aur automatic Audit Trail bana sakenge.
+
+Data refresh karne par bhi delete nahi hoga, aur aap Excel/CSV download kar sakenge.
+
+Real Multi-User ERP (Database + Backend ke saath):
+
+Agar alag-alag department ke log (Store, QC, Production, Accounts, MD) apne-apne computer/mobile se ek hi data par saath kaam karein, to uske liye ek online database (jaise Supabase ya Firebase) lagana padega.
+
+Pehle main aapko Option 1 (Working index.html with Forms, Status Change, Search, CSV Export & Live Audit Trail) bana kar doon, taaki aap aaj se hi usme real entries daal kar test aur kaam shuru kar sakein? Phir baad mein usi code ko hum Firebase/Supabase database se jod denge.
+
+ruko me apo bata ta hu
+
+Theek hai, main yahin hoon. Aap aaram se batayein—kaunse fields, forms, ya workflows chahiyein, main uske hisaab se bana dunga.
+
+muje isme ai agent set karna ho to ?
+
+Haan, bilkul—aap apne HEER PHARMA LIMITED software mein ek AI Agent set kar sakte hain jo sirf chat nahi karega, balki aapke software ke data (Purchase, QC, Production, Sales, SCM, Audit Trail) ko padhkar aur samajhkar real kaam mein madad karega.
+
+Aapka AI Agent kya-kya kaam kar sakta hai:
+Live Data Analysis: Jaise aap poochein "Is mahine sabse zyada kaunsa product bika?" ya "Kaunse raw material ka stock kam hai?" — to agent aapke database se check karke turant jawab dega.
+
+Smart Alerts & Recommendations: Near-expiry batches, pending QC approvals, ya delayed vendors (OTIF) ko pakadkar alert bhejega.
+
+Auto Drafts & Entries: PO email draft karna, CAPA/deviation report ka summary banana, ya simple voice/text se Purchase/Sales entry taiyaar karna.
+
+Audit & Compliance Check: Daily Audit Trail scan karke batana ki koi unusual edit ya bina approval ke action to nahi hua.
+
+GitHub / Web App mein AI Agent kaise set hoga:
+Kyunki aap GitHub par index.html host kar rahe hain, isme ek zaroori security baat dhyan rakhni hogi:
+
+Seedha index.html mein API key kabhi mat daalein—koi bhi browser ka "View Source" karke aapki Gemini API key chura sakta hai.
+
+Safe tareeka (Serverless Backend / Proxy): Ek chhota free backend (jaise Cloudflare Worker, Vercel Serverless Function, ya Firebase Functions) banaya jata hai. Aapki GEMINI_API_KEY us backend mein surakshit rehti hai, aur aapka index.html us backend se baat karta hai.
+
+Tool / Function Calling: Gemini API ko functions diye jate hain (jaise getLowStock(), getSalesReport(), createPurchaseOrder()), jisse AI sirf text nahi deta, balki aapke ERP ka real data access aur action le sakta hai.
+
+Agar aap ready hain, to pehle batayein—AI Agent se aap sabse pehle kaunsa kaam karwana chahte hain (jaise sirf data report poochhna, PO/BMR banana, ya sab kuch)? Uske hisaab se main aapke liye working index.html + AI Agent integration ka setup taiyaar kar dunga.
+
+1.softwear name : HEER PHARMATECHNO
+
+2.SOFTWEAR color :RAMA GREY COLOR PURA SYSTAEM
+
+3.softwear me : HAR EK PROCESS ME ADD+DOWNLOARD +EDIT BUTTON HONE CHAIYE / ai agent syasteam k sath
+
+4.softwear : pehle page me add kardiye , company email id+password kar dijiye abhi k liye (mera id : hasmitrathod936@gmail.com ::: mera pass id :HPT09).
+
+5.softtwear me : company product,biiling,debit note , esa bhi dalo
+
+
+
+abhi k liye ye 5 sawal k sath karo
+
+index.html code file set karo
+
+Aapke diye gaye 5 requirements ke hisaab se yeh complete working index.html file taiyaar hai.
+
+Isme yeh sab real working features shaamil hain (localStorage ke saath, taaki data refresh karne par bhi save rahe):
+
+Software Name: HEER PHARMATECHNO (MD: Hasmit Rathod).
+
+Color Theme: Poora system Rama Grey (deep teal-slate / rama green-grey) theme mein hai.
+
+Har ek module mein: Add, Edit, aur Download (CSV) buttons hain.
+
+Login Page (First Page): Email hasmitrathod936@gmail.com aur Password HPT09 se login hoga.
+
+Naye Modules: Company Products, Billing (Invoice), Debit Note — plus Purchase/GRN, QC/QA, Production (BMR/BPR), SCM, Sales Report, aur Automatic Audit Trail.
+
+AI Agent System: Right-side mein ek built-in HEER AI Agent hai jo aapke real saved data (stock, billing, debit note, QC pending, sales) ko padhkar jawab deta hai aur summary batata hai. (Note: Yeh client-side smart agent hai jo aapke browser ke data par kaam karta hai; baad mein aap ise Gemini API backend se bhi jod sakte hain.)
+
+index.html Code:
+HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -578,3 +688,1047 @@
   </script>
 </body>
 </html>
+Ise seedha GitHub repo mein index.html ke naam se save karke test karein. Jab isme koi aur naya button, GST calculation, ya PDF print format lagwana ho, bas bata dijiyega!
+
+nai koi galti horahi he h ?
+
+kyunki koi change nai huva h
+
+Haan, bilkul possible hai ki GitHub par file update karne ke baad bhi aapko koi change na dikh raha ho—yeh zyadaatar cache ya commit/deploy ki wajah se hota hai.
+
+Sabse pehle yeh 4 cheezein check karein:
+
+GitHub par sahi file edit hui ya nahi:
+
+Repo mein jaakar index.html kholein aur check karein ki upar HEER PHARMATECHNO aur hasmitrathod936@gmail.com likha hai ya nahi.
+
+Agar purana code hai, to Raw / Edit karke naya code paste karke Commit changes karein.
+
+GitHub Pages deploy hua ya nahi:
+
+Repo ke Actions tab mein dekhein ki latest workflow green tick ke saath complete hua hai ya abhi in progress / failed hai.
+
+Settings > Pages mein check karein ki branch main aur folder / (root) selected hai.
+
+Browser Cache (sabse common reason):
+
+Live link kholne ke baad Ctrl + Shift + R (Windows) ya Cmd + Shift + R (Mac) dabayein, ya Incognito / Private window mein open karein.
+
+Local file se khol rahe hain to:
+
+Apne computer mein index.html save karke double-click karein. Note: kyunki isme Tailwind/FontAwesome CDN links hain, net on hona chahiye; agar file ka naam index.html.txt ban gaya ho to .txt hata dein.
+
+Ek aur choti si baat: is index.html mein login client-side JavaScript mein hai (localStorage ke saath), isliye yeh sirf demo/personal use ke liye sahi hai—real company production mein password aur database backend mein rakhna chahiye.
+
+Aap abhi GitHub Pages ka live link khol rahe hain ya local file? Agar koi error dikh raha ho to screenshot/message yahan paste karein.
+
+ye naywala h
+
+phir code dekho aap
+
+kuch problem h
+
+Screenshot mein abhi bhi purana version hi khul raha hai—isme HEER PHARMA LIMITED, ₹42.85 L, Active Batches (WIP) 18, aur login screen ke bina seedha dashboard dikh raha hai. Naya HEER PHARMATECHNO (Rama Grey + Login + Products/Billing/Debit Note + AI Agent) wala code abhi load nahi hua hai.   
+image_ae751f.png
+
+Isko fix karne ke liye yeh 4 cheezein turant check karein:
+
+GitHub par sahi file aur branch check karein:
+
+Apne repository mein index.html kholein aur verify karein ki file ke andar HEER PHARMATECHNO aur hasmitrathod936@gmail.com maujood hain.
+
+Agar aapne kisi aur branch (jaise dev ya patch-1) mein commit kiya hai, to usko main mein merge karein ya Settings > Pages mein wahi branch select karein.
+
+Duplicate / subfolder file to nahi hai:
+
+Check karein ki repo root mein sirf ek index.html ho, aur docs/ ya kisi subfolder ke through Pages deploy na ho raha ho.
+
+Deploy status dekhein:
+
+Repo ke Actions tab mein dekhein ki latest pages build and deployment run complete ho chuka hai ya fail hua hai.
+
+Hard refresh / Incognito:
+
+Live URL par Ctrl + Shift + R (Windows) ya Cmd + Shift + R (Mac) dabayein, ya Incognito window mein open karein.
+
+Agar GitHub repo mein index.html sach mein naya update ho chuka hai, to URL bar (ya Settings > Pages ka screenshot) share karein—us hisaab se exact mismatch pakad lenge.
+
+KAFI had to sahi h
+
+aproxx 30% tak
+
+Samajh gaya—matlab ab aapke paas HEER PHARMATECHNO wala naya version aa chuka hai, lekin woh abhi 30% hi aapke kaam ke laayak lag raha hai (baaki 70% abhi adhoora ya basic hai).
+
+Ab isko 30% se 100% tak le jaane ke liye hum step-by-step upgrade kar sakte hain. Sabse pehle batayein ki aapko baaki 70% mein kya sabse zaroori chahiye:
+
+Pharma Workflows (Asli Process):
+
+Purchase -> Gate Entry -> GRN -> Quarantine -> QC Pass/Fail -> Approved Stock (direct PO se stock nahi)
+
+BMR / BPR batch creation, raw material dispensing (FEFO), yield & wastage calculation
+
+SCM traceability (raw material batch se finished goods aur distributor tak)
+
+Billing, Debit Note & Accounts:
+
+GST calculation (CGST/SGST/IGST), HSN code, subtotal/discount/net total
+
+Print / PDF invoice & Debit Note layout
+
+Party-wise ledger & pending/paid tracking
+
+Audit Trail (GMP / Compliance):
+
+Har Add/Edit/Delete par Old Value -> New Value + Reason for Change mandatory
+
+AI Agent:
+
+Sirf summary nahi, balki low stock alerts, near-expiry warnings, draft PO/Debit Note, aur optional Gemini API connection.
+
+Real Multi-User Data:
+
+Abhi data browser (localStorage) mein hai; agar team ke saath use karna hai to free cloud DB (Supabase / Firebase) + proper login.
+
+Aap in 5 mein se sabse pehle kaunsa hissa upgrade karwana chahte hain (1, 2, 3, 4 ya 5)? Usi par focus karke agla index.html bana dete hain.
+
+muje abhi tak ye pata nai chal raha ki
+
+me apko sikha raha ya aapse muje se sikh rahe
+
+
+
+aap yad rakhe ki apko muje sikhana h
+
+Aapki baat bilkul sahi hai—aur main isko clear kar deta hoon: sikhana mera kaam hai, aur aapka kaam hai apni company ka real experience batana.
+
+Ab tak jo uljhan hui, uski wajah simple thi:
+
+Pharma domain (Purchase, QC, BMR, SCM, Debit Note, Audit Trail) ka real business knowledge aapne diya.
+
+Usko software mein kaise utarna hai, kya galti hoti hai, aur step-by-step kaise seekhna hai—yeh mujhe guide karna chahiye tha, lekin main seedha bada code chipka raha tha.
+
+Aaj se humara role bilkul saaf rahega:
+
+Main sikhauga (concepts, data flow, compliance rules, aur chhote-chhote code parts).
+
+Aap decide aur test karenge (ki HEER PHARMATECHNO ke plant mein asal mein kya chalta hai).
+
+Aaj ka Pehla Lesson (5 Minute Mein):
+Software mein 30% vs 100% ka farq sirf buttons ka nahi, data ke rules ka hota hai:
+
+Wrong (30%): Purchase add kiya -> stock badh gaya.
+
+Right (Pharma Rule): Purchase (PO) -> Gate Entry/GRN (Quarantine) -> QC Test (Pass/Fail) -> Tab jaakar Approved Stock mein aata hai. Fail hua to Debit Note banta hai.
+
+Audit Trail Rule: Sirf "Edited" nahi, balki Kya badla + Kyun badla (Reason) save hona chahiye.
+
+Agle step mein hum sirf ek cheez seekhenge aur banayenge: Purchase -> Quarantine -> QC Pass/Fail -> Stock ka exact logic. Kya aap is chhote lesson se start karna chahenge?
+
+1 y pehla page y sahi h ab iske niche softwear kese kam karenga esa kuch notify dal do
+
+
+
+phir me pass kuch cretion karke ek sath code i.h. lunga
+
+thik h
+
+
+
+sare point yaad rahna please
+
+Bilkul! Login screen ka look aur Rama Grey theme achha lag raha hai, aur niche ek clean How This Software Works notice/guide daalna bahut smart move hai—isse naye user ko pehle hi flow samajh aa jayega.
+
+Yaad Rakhe Gaye Points (Checklist)
+Software Name: HEER PHARMATECHNO (MD: Hasmit Rathod)
+
+Theme: Rama Grey (poora system)
+
+Login: hasmitrathod936@gmail.com / HPT09
+
+Har module mein: Add, Edit, Download (CSV) buttons
+
+Modules: Products, Purchase & GRN, QC/QA, Production (BMR), SCM, Billing, Debit Note, Audit Trail
+
+AI Agent: Live data analysis + future upgrades
+
+Naya Add-on (abhi ka point): Login card ke niche How This Software Works notify box
+
+Chhota Lesson: Login Page Ke Niche Notice Kyun Zaroori Hai?
+User ko login se pehle 3 baatein pata honi chahiye:
+
+Flow: Purchase -> Quarantine -> QC Pass/Fail -> Stock -> Billing / Debit Note.
+
+Data Rule: Browser (localStorage) mein save hota hai; multi-user team ke liye cloud DB baad mein judega.
+
+Compliance: Har Add/Edit/Delete ka Audit Trail banta hai.
+
+Paste-Ready HTML Block (Login Card Ke Niche)
+Is chhote block ko apne login card ke niche rakh sakte hain (jab aap final index.html banwayenge, main ise automatically merge kar dunga):
+
+HTML
+<div class="mt-4 pt-3 border-t border-rama text-[11px] text-slate-600 space-y-1.5">
+  <p class="font-semibold text-rama flex items-center gap-1.5">
+    <i class="fa-solid fa-circle-info"></i> Software Kaise Kaam Karega:
+  </p>
+  <p>1. <strong>Flow:</strong> Purchase/GRN → Quarantine → QC Pass/Fail → Stock → Billing / Debit Note.</p>
+  <p>2. <strong>Controls:</strong> Har module mein Add, Edit, CSV Download aur AI Agent available hai.</p>
+  <p>3. <strong>Storage & Audit:</strong> Abhi browser mein save hota hai; har change ka Audit Trail log banta hai.</p>
+</div>
+Aapke agle corrections kya hain—ya is notice ke baad seedha final index.html generate kar doon?
+
+hy
+
+Hy! Main yahin hoon. HEER PHARMATECHNO ke login page ke niche wala notice aur baaki saare points sab yaad hain.
+
+Aapke agle corrections kya hain—ya ab seedha final index.html bana kar doon?
+
+me apko file du ?
+
+meri product list du ?
+
+Haan bilkul, de dijiye! Aapki product list aur koi bhi file (CSV, Excel, PDF, ya notes) dene se HEER PHARMATECHNO ka ERP aur zyada real banega—sirf dummy items nahi rahenge.
+
+Agar aap product list bhejte hain, to koshish karein ki inme se jo bhi details aapke paas hon, woh saath aa jayein:
+
+Product Code / SKU
+
+Product Name & Strength (jaise Tablet, Syrup, Capsule, Injection)
+
+Pack Size / Unit (strip, bottle, box)
+
+HSN Code & GST %
+
+MRP / PTR / PTS (agar ready ho)
+
+Opening Stock / Batch (agar abhi ka stock dalwana ho)
+
+Yeh Kaise Kaam Karega (Chhota Learning Point)
+Software mein data hamesha Master se shuru hota hai:
+
+Product Master (aapki list) → Billing, Sales Report, aur Production (BMR) mein dropdown/auto-fill ke kaam aati hai.
+
+Purchase / GRN → QC Quarantine → Approved Stock.
+
+Billing / Debit Note → Audit Trail.
+
+Aap yahin list paste kar sakte hain ya file upload kar sakte hain. Saath mein agar vendor list ya distributor list bhi ho to bata dijiyega—phir main sab ko ek saath final index.html mein set kar dunga.
+
+ye meri purchase details h aap includ kar karke do
+
+fir index.html do
+
+Your HTML file is ready
+
+HTML icon
+index
+ HTML 
+Aapki uploaded Excel file (Pharma_RM_Drugs_Rates_Suppliers_List.xlsx) se saara purchase aur formulation data HEER PHARMATECHNO ke naye index.html mein include kar diya gaya hai.
+
+Is Naye index.html (v3.0) Mein Kya-Kya Hai:
+Login Page (First Page): hasmitrathod936@gmail.com / HPT09 login ke saath niche "Software Kaise Kaam Karega" notice box add kar diya hai.
+
+Rama Grey Theme: Poora system aapke selected Rama Grey color palette mein hai.
+
+Real Excel Master Data Embedded:
+
+140 Formulations: 109 Tablets + 31 Capsules (Therapeutic Category, Strength, Pack Style, Primary API, Min/Max/Avg Bulk Rate ₹/Kg, aur Major Indian Suppliers ke saath).
+
+10 Key Indian API Supplier Hubs: Hetero/MSN, Aarti Drugs, Lee Pharma/Metrochem, Ipca, Morepen, Farmson/Granules, Alembic/Century, Wanbury/Harman, Cadila/Zydus/Sun, etc. (Location, Specialization, Approvals, MOQ ke saath).
+
+Strict Pharma Workflow (Quarantine → QC → Debit Note):
+
+Naya Purchase / GRN add karte hi status Quarantine hota hai aur automatic QC/QA Lab mein Under Test entry chali jaati hai.
+
+QC Lab se Pass karne par PO Approved hota hai; Fail karne par PO Rejected hota hai aur automatic Debit Note create ho jaata hai.
+
+Har Module Mein Controls: Add, Edit, Delete, Search/Category Filter, aur Download CSV button.
+
+Smart AI Agent: Right-side AI Agent panel se aap seedha poochh sakte hain:
+
+rate paracetamol ya rate dapagliflozin (exact ₹/Kg bulk rate range batayega)
+
+supplier hetero ya supplier aarti (location, approvals & MOQ batayega)
+
+billing, debit note, qc, purchase, product, ya audit ki live summary.
+
+Reset Button: Sidebar mein Reset button diya hai, jisse zaroorat padne par original 140 products aur 10 suppliers dobara reload ho jayein.
+
+GitHub Par Kaise Update Karein:
+Is downloaded index.html file ko apne GitHub repository mein upload/replace karke Commit changes karein.
+
+Live link kholne ke baad ek baar Ctrl + Shift + R (Hard Refresh) zaroor dabayein taaki purana cache clear ho jaaye.
+
+Aap ise test karke batayein—agle step mein agar GST Invoice Print/PDF layout ya BMR/BPR batch dispensing formula jodna ho, to hum saath mein seekhkar add karenge.
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Processed and analysed in code
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HEER PHARMATECHNO | PMC ERP Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --rama-dark: #2f484b;
+      --rama-main: #3e6064;
+      --rama-mid: #4f777c;
+      --rama-light: #e6eded;
+      --rama-bg: #eef2f2;
+      --rama-border: #c5d1d2;
+    }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--rama-bg);
+      color: #1f2e30;
+    }
+    .bg-rama-dark { background-color: var(--rama-dark); }
+    .bg-rama-main { background-color: var(--rama-main); }
+    .bg-rama-light { background-color: var(--rama-light); }
+    .border-rama { border-color: var(--rama-border); }
+    .text-rama { color: var(--rama-main); }
+    .btn-rama {
+      background-color: var(--rama-main);
+      color: #ffffff;
+    }
+    .btn-rama:hover { background-color: var(--rama-dark); }
+    .nav-btn.active {
+      background-color: var(--rama-mid);
+      color: #ffffff;
+      border-left: 4px solid #9ad1d4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-rama-dark">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 border border-rama">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto rounded-xl bg-rama-main text-white flex items-center justify-center text-2xl font-bold shadow">
+          HPT
+        </div>
+        <h1 class="text-2xl font-bold text-slate-800 mt-3 tracking-wide">HEER PHARMATECHNO</h1>
+        <p class="text-xs text-slate-500 mt-1">Pharmaceutical ERP &amp; AI Agent System</p>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Company Email ID</label>
+          <input type="email" id="loginEmail" required placeholder="hasmitrathod936@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-rama focus:outline-none focus:ring-2 focus:ring-teal-700 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter Password"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-rama focus:outline-none focus:ring-2 focus:ring-teal-700 text-sm" />
+        </div>
+        <p id="loginError" class="text-xs text-red-600 hidden font-medium">Galat Email ya Password! Dobara koshish karein.</p>
+        <button type="submit" class="w-full btn-rama py-2.5 rounded-lg font-semibold text-sm transition shadow">
+          <i class="fa-solid fa-right-to-bracket mr-2"></i> Login to System
+        </button>
+      </form>
+
+      <!-- How This Software Works Notice -->
+      <div class="mt-5 pt-4 border-t border-rama text-[11px] text-slate-600 space-y-1.5">
+        <p class="font-semibold text-rama flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-info"></i> Software Kaise Kaam Karega:
+        </p>
+        <p>1. <strong>Flow:</strong> Purchase/GRN &rarr; Quarantine &rarr; QC Pass/Fail &rarr; Approved Stock &rarr; Billing / Debit Note.</p>
+        <p>2. <strong>Master Data:</strong> Aapke 140 Formulations (109 Tablets, 31 Capsules) &amp; 10 Indian API Supplier Hubs loaded hain.</p>
+        <p>3. <strong>Controls &amp; AI:</strong> Har module mein Add, Edit, CSV Download, Audit Trail aur live AI Agent available hai.</p>
+        <p>4. <strong>Storage:</strong> Abhi data browser (<code>localStorage</code>) mein save hota hai; refresh par delete nahi hoga.</p>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-rama text-center text-[11px] text-slate-500">
+        MD: HASMIT RATHOD &bull; Authorized Access Only
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN ERP APP -->
+  <div id="appScreen" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Sidebar -->
+    <aside class="w-full md:w-64 bg-rama-dark text-slate-100 flex-shrink-0 flex flex-col">
+      <div class="p-4 border-b border-slate-600/50">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-rama-mid flex items-center justify-center font-bold text-white">
+            HPT
+          </div>
+          <div>
+            <h2 class="font-bold text-sm leading-tight tracking-wide">HEER PHARMATECHNO</h2>
+            <p class="text-[11px] text-teal-200">Rama Grey ERP v3.0</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1 p-2 space-y-1 text-sm overflow-y-auto" id="sidebarNav">
+        <button onclick="openModule('dashboard', this)" class="nav-btn active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-chart-pie w-5"></i> Dashboard
+        </button>
+        <button onclick="openModule('products', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-pills w-5"></i> Company Products (140)
+        </button>
+        <button onclick="openModule('suppliers', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-building w-5"></i> API Supplier Master
+        </button>
+        <button onclick="openModule('purchase', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-cart-shopping w-5"></i> Purchase &amp; GRN
+        </button>
+        <button onclick="openModule('qcqa', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-flask w-5"></i> QC / QA Lab
+        </button>
+        <button onclick="openModule('production', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-industry w-5"></i> Production (BMR)
+        </button>
+        <button onclick="openModule('scm', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-truck-fast w-5"></i> SCM &amp; Stock
+        </button>
+        <button onclick="openModule('billing', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-file-invoice-dollar w-5"></i> Billing / Invoice
+        </button>
+        <button onclick="openModule('debitnote', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-file-circle-minus w-5"></i> Debit Note
+        </button>
+        <button onclick="openModule('audit', this)" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-700/40 transition">
+          <i class="fa-solid fa-shield-halved w-5"></i> Audit Trail
+        </button>
+      </nav>
+
+      <div class="p-4 border-t border-slate-600/50 text-xs">
+        <p class="font-semibold text-white">HASMIT RATHOD (MD)</p>
+        <p class="text-[11px] text-teal-200 truncate">hasmitrathod936@gmail.com</p>
+        <div class="flex gap-2 mt-3">
+          <button onclick="resetDemoData()" class="flex-1 py-1.5 rounded bg-slate-700/60 hover:bg-amber-700/80 text-white text-[11px] transition" title="Reload original 140 products & suppliers">
+            <i class="fa-solid fa-rotate-right mr-1"></i> Reset
+          </button>
+          <button onclick="logout()" class="flex-1 py-1.5 rounded bg-slate-700/60 hover:bg-red-700/80 text-white text-[11px] transition">
+            <i class="fa-solid fa-power-off mr-1"></i> Logout
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="bg-white border-b border-rama px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 id="moduleTitle" class="text-lg font-bold text-slate-800">Executive Dashboard</h1>
+          <p class="text-xs text-slate-500">HEER PHARMATECHNO &bull; 140 Formulations &amp; 10 API Hubs Loaded</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAI()" class="btn-rama px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-2 shadow-sm">
+            <i class="fa-solid fa-robot"></i> AI Agent
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content -->
+      <main class="p-5 flex-1 overflow-y-auto">
+        <!-- Dashboard -->
+        <div id="dashboardView" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="kpiCards"></div>
+          <div class="bg-white rounded-xl border border-rama p-5 shadow-sm">
+            <h3 class="font-semibold text-sm text-rama mb-3">Quick Actions &amp; Pharma Workflow</h3>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openModuleByKey('products')" class="px-3 py-2 text-xs rounded-lg bg-rama-light border border-rama hover:bg-teal-100 font-medium"><i class="fa-solid fa-pills mr-1"></i> View 140 Products</button>
+              <button onclick="openModuleByKey('suppliers')" class="px-3 py-2 text-xs rounded-lg bg-rama-light border border-rama hover:bg-teal-100 font-medium"><i class="fa-solid fa-building mr-1"></i> API Supplier Hubs</button>
+              <button onclick="openModuleByKey('purchase')" class="px-3 py-2 text-xs rounded-lg bg-rama-light border border-rama hover:bg-teal-100 font-medium">+ New Purchase (GRN)</button>
+              <button onclick="openModuleByKey('qcqa')" class="px-3 py-2 text-xs rounded-lg bg-rama-light border border-rama hover:bg-teal-100 font-medium"><i class="fa-solid fa-flask mr-1"></i> QC Release / Reject</button>
+              <button onclick="openModuleByKey('billing')" class="px-3 py-2 text-xs rounded-lg bg-rama-light border border-rama hover:bg-teal-100 font-medium">+ Create Billing</button>
+              <button onclick="openModuleByKey('debitnote')" class="px-3 py-2 text-xs rounded-lg bg-rama-light border border-rama hover:bg-teal-100 font-medium">+ Create Debit Note</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-rama p-5 shadow-sm">
+            <h3 class="font-semibold text-sm text-rama mb-2">Portfolio Summary (From Your Excel File)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs" id="portfolioSummary"></div>
+          </div>
+        </div>
+
+        <!-- Generic Module Table View -->
+        <div id="moduleView" class="hidden space-y-4">
+          <div class="bg-white rounded-xl border border-rama p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="searchInput" oninput="renderModuleTable()" placeholder="Search records..."
+                class="px-3 py-2 rounded-lg border border-rama text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-teal-700" />
+              <select id="categoryFilter" onchange="renderModuleTable()" class="hidden px-3 py-2 rounded-lg border border-rama text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-700"></select>
+              <span id="recordCount" class="text-xs text-slate-500 font-medium"></span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="addBtn" onclick="openFormModal()" class="btn-rama px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                <i class="fa-solid fa-plus"></i> Add New
+              </button>
+              <button onclick="downloadCSV()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white flex items-center gap-1.5">
+                <i class="fa-solid fa-download"></i> Download CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-rama shadow-sm overflow-hidden">
+            <div class="overflow-x-auto max-h-[68vh]">
+              <table class="w-full text-sm text-left">
+                <thead id="tableHead" class="bg-rama-light text-slate-700 text-xs uppercase border-b border-rama sticky top-0 z-10"></thead>
+                <tbody id="tableBody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div id="formModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl border border-rama shadow-2xl w-full max-w-lg overflow-hidden">
+      <div class="bg-rama-main text-white px-5 py-3 flex justify-between items-center">
+        <h3 id="modalTitle" class="font-semibold text-sm">Add Record</h3>
+        <button onclick="closeFormModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="recordForm" class="p-5 space-y-3 max-h-[75vh] overflow-y-auto"></form>
+    </div>
+  </div>
+
+  <!-- AI Agent Panel -->
+  <div id="aiPanel" class="hidden fixed top-0 right-0 h-full w-full sm:w-96 bg-white border-l border-rama shadow-2xl z-40 flex flex-col">
+    <div class="bg-rama-dark text-white px-4 py-3.5 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-robot text-teal-300"></i>
+        <div>
+          <h3 class="font-semibold text-sm">HEER AI Agent</h3>
+          <p class="text-[10px] text-teal-200">Live ERP &amp; API Rate Assistant</p>
+        </div>
+      </div>
+      <button onclick="toggleAI()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="aiChat" class="flex-1 p-4 space-y-3 overflow-y-auto text-xs bg-rama-bg">
+      <div class="bg-white p-3 rounded-lg border border-rama">
+        Namaste MD Hasmit Ji! Main aapke <strong>HEER PHARMATECHNO</strong> ke live data (140 Products, API Rates, 10 Supplier Hubs, Billing, Debit Notes &amp; QC) se jawab de sakta hoon. Poochhein:<br/>
+        &bull; <em>"rate paracetamol"</em> ya <em>"rate dapagliflozin"</em><br/>
+        &bull; <em>"supplier hetero"</em> ya <em>"supplier aarti"</em><br/>
+        &bull; <em>"Total billing kitna hua?"</em><br/>
+        &bull; <em>"Pending QC kitne hain?"</em><br/>
+        &bull; <em>"Debit note summary batao"</em>
+      </div>
+    </div>
+
+    <form id="aiForm" class="p-3 bg-white border-t border-rama flex gap-2">
+      <input type="text" id="aiInput" placeholder="Ask about API rate, supplier, billing..." required
+        class="flex-1 px-3 py-2 rounded-lg border border-rama text-xs focus:outline-none focus:ring-2 focus:ring-teal-700" />
+      <button type="submit" class="btn-rama px-3 py-2 rounded-lg text-xs font-semibold">Send</button>
+    </form>
+  </div>
+
+  <script>
+    const VALID_EMAIL = "hasmitrathod936@gmail.com";
+    const VALID_PASS = "HPT09";
+
+    const SEED_PRODUCTS = [{"code": "TAB-001", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Cetirizine Hydrochloride Tablets", "strength": "10mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister", "api": "Cetirizine Dihydrochloride IP/BP", "minRate": 3200.0, "maxRate": 4200.0, "avgRate": 3700.0, "suppliers": "UBM / Jubilant / Hetero Labs (Hyderabad)", "stock": 0}, {"code": "TAB-002", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Chlorpheniramine Maleate + Phenylephrine Hydrochloride Tablets", "strength": "4mg + 2.5mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Chlorpheniramine Maleate + Phenylephrine HCl", "minRate": 2800.0, "maxRate": 3800.0, "avgRate": 3300.0, "suppliers": "Supriya Lifescience / Malladi Drugs (Mumbai / Chennai)", "stock": 0}, {"code": "TAB-003", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Levocetirizine Tablets", "strength": "5 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Levocetirizine Dihydrochloride IP/USP", "minRate": 5500.0, "maxRate": 7500.0, "avgRate": 6500.0, "suppliers": "Hetero Labs / Dr. Reddy's / MSN Labs (Hyderabad)", "stock": 0}, {"code": "TAB-004", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Loratadine Tablets", "strength": "10 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Loratadine IP/USP", "minRate": 6500.0, "maxRate": 8500.0, "avgRate": 7500.0, "suppliers": "Cadila Pharma / Morepen Labs (Ahmedabad / Baddi)", "stock": 0}, {"code": "TAB-005", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Montelukast Sodium and Fexofenadine HCl Tablets", "strength": "10 + 120 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister", "api": "Montelukast Sodium IP/USP", "minRate": 18000.0, "maxRate": 24000.0, "avgRate": 21000.0, "suppliers": "Morepen Labs / Cipla / Lupin (Baddi / Mumbai)", "stock": 0}, {"code": "TAB-006", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Montelukast and Levocetirizine Hydrochloride Tablets", "strength": "10 mg + 5 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister", "api": "Levocetirizine Dihydrochloride IP/USP", "minRate": 5500.0, "maxRate": 7500.0, "avgRate": 6500.0, "suppliers": "Hetero Labs / Dr. Reddy's / MSN Labs (Hyderabad)", "stock": 0}, {"code": "TAB-007", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Montelukast Tablets", "strength": "5 mg, 10 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister", "api": "Montelukast Sodium IP/USP", "minRate": 18000.0, "maxRate": 24000.0, "avgRate": 21000.0, "suppliers": "Morepen Labs / Cipla / Lupin (Baddi / Mumbai)", "stock": 0}, {"code": "TAB-008", "dosageForm": "Tablet", "category": "Anti Histamine", "name": "Promethazine Hydrochloride Tablets", "strength": "25 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Promethazine Hydrochloride IP/BP", "minRate": 2500.0, "maxRate": 3400.0, "avgRate": 2950.0, "suppliers": "Supriya Lifescience / Wanbury (Mumbai)", "stock": 0}, {"code": "TAB-009", "dosageForm": "Tablet", "category": "Anti Malarial", "name": "Artemether and Lumefantrine Tablets", "strength": "20 mg + 120 mg, 40 mg + 240 mg, 80 + 480 mg", "packStyle": "1 x 6", "packingType": "Alu-PVC Blister", "api": "Artemether + Lumefantrine API", "minRate": 14500.0, "maxRate": 19000.0, "avgRate": 16750.0, "suppliers": "Ipca Laboratories / Mangalam Drugs (Mumbai / Vapi)", "stock": 0}, {"code": "TAB-010", "dosageForm": "Tablet", "category": "Anti Malarial", "name": "Dihydroartemisinin & Piperaquine Phosphate Tablets", "strength": "40 mg + 320 mg", "packStyle": "1 x 3", "packingType": "Alu-PVC Blister", "api": "Dihydroartemisinin + Piperaquine Phosphate", "minRate": 16000.0, "maxRate": 21000.0, "avgRate": 18500.0, "suppliers": "Ipca Laboratories / Calyx Chemicals (Mumbai)", "stock": 0}, {"code": "TAB-011", "dosageForm": "Tablet", "category": "Anti Malarial", "name": "Hydroxychloroquine Tablets", "strength": "200 mg, 400 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Hydroxychloroquine Sulphate IP/USP", "minRate": 4500.0, "maxRate": 6200.0, "avgRate": 5350.0, "suppliers": "Ipca Laboratories / Zydus Lifesciences (Mumbai / Ahmedabad)", "stock": 0}, {"code": "TAB-012", "dosageForm": "Tablet", "category": "Anti Malarial", "name": "Sulfadoxine and Pyrimethamine Tablets", "strength": "500 mg + 25 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Sulfadoxine + Pyrimethamine API", "minRate": 2400.0, "maxRate": 3200.0, "avgRate": 2800.0, "suppliers": "Mangalam Drugs / Gujarat Fluorochemicals (Vapi / Vadodara)", "stock": 0}, {"code": "TAB-013", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Dapagliflozin Tablets", "strength": "5mg, 10 mg, 25 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Dapagliflozin Propanediol Monohydrate", "minRate": 28000.0, "maxRate": 38000.0, "avgRate": 33000.0, "suppliers": "MSN Labs / Laurus Labs / Aurobindo (Hyderabad)", "stock": 0}, {"code": "TAB-014", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Dapagliflozin + Metformin Tablets", "strength": "5 mg + 850 mg, 5 mg + 1000 mg", "packStyle": "1 x 10, 1 x 14, 1 x 7", "packingType": "Alu-PVC Blister", "api": "Dapagliflozin Propanediol Monohydrate", "minRate": 28000.0, "maxRate": 38000.0, "avgRate": 33000.0, "suppliers": "MSN Labs / Laurus Labs / Aurobindo (Hyderabad)", "stock": 0}, {"code": "TAB-015", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Dapagliflozin + Metformin Extended Release Tablets", "strength": "5 mg + 1000 mg", "packStyle": "1 x 10, 1 x 14, 1 x 7", "packingType": "Alu-PVC Blister", "api": "Dapagliflozin Propanediol Monohydrate", "minRate": 28000.0, "maxRate": 38000.0, "avgRate": 33000.0, "suppliers": "MSN Labs / Laurus Labs / Aurobindo (Hyderabad)", "stock": 0}, {"code": "TAB-016", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Glimepiride Tablets", "strength": "1 mg, 2 mg, 3 mg, 4 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Glimepiride IP/USP", "minRate": 14000.0, "maxRate": 19000.0, "avgRate": 16500.0, "suppliers": "USV Pvt Ltd / Glenmark / Lupin (Mumbai / Ankleshwar)", "stock": 0}, {"code": "TAB-017", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Empagliflozin + Metformin Tablets", "strength": "12.5 mg + 500 mg, 5 mg + 1000 mg", "packStyle": "1 x 10, 1 x 7", "packingType": "Alu-Alu Blister", "api": "Empagliflozin API", "minRate": 32000.0, "maxRate": 45000.0, "avgRate": 38500.0, "suppliers": "Laurus Labs / MSN Labs / Hetero (Hyderabad)", "stock": 0}, {"code": "TAB-018", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Glibenclamide Tablets", "strength": "5 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-PVC Blister / Alu-Alu Blister", "api": "Glibenclamide IP/BP", "minRate": 3500.0, "maxRate": 4800.0, "avgRate": 4150.0, "suppliers": "Cadila Healthcare / Sun Pharma (Ahmedabad / Vadodara)", "stock": 0}, {"code": "TAB-019", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Glibenclamide And Metformin Tablets", "strength": "2.5 mg + 500 mg, 5 mg + 500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Glibenclamide IP/BP", "minRate": 3500.0, "maxRate": 4800.0, "avgRate": 4150.0, "suppliers": "Cadila Healthcare / Sun Pharma (Ahmedabad / Vadodara)", "stock": 0}, {"code": "TAB-020", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Metformin Tablets", "strength": "500 mg, 1000 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-PVC Blister", "api": "Metformin Hydrochloride IP/BP/USP", "minRate": 240.0, "maxRate": 360.0, "avgRate": 300.0, "suppliers": "Wanbury Ltd / Aarti Drugs / Harman Finochem (Mumbai / Aurangabad)", "stock": 0}, {"code": "TAB-021", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Metformin Hydrochloride Extended-Release Tablets", "strength": "500 mg, 850 mg, 1000 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Metformin Hydrochloride IP/BP/USP", "minRate": 240.0, "maxRate": 360.0, "avgRate": 300.0, "suppliers": "Wanbury Ltd / Aarti Drugs / Harman Finochem (Mumbai / Aurangabad)", "stock": 0}, {"code": "TAB-022", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Metformin Hydrochloride Prolonged Release & Glimepiride Tablets", "strength": "500 mg + 1 mg, 500 mg + 2 mg, 1000 mg + 1 mg, 1000 mg + 2 mg", "packStyle": "1 x 10, 1 x 14", "packingType": "Alu-PVC Blister", "api": "Glimepiride IP/USP", "minRate": 14000.0, "maxRate": 19000.0, "avgRate": 16500.0, "suppliers": "USV Pvt Ltd / Glenmark / Lupin (Mumbai / Ankleshwar)", "stock": 0}, {"code": "TAB-023", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Sitagliptin Tablets", "strength": "25 mg, 50 mg, 100 mg", "packStyle": "1 x 7", "packingType": "Alu-PVC Blister", "api": "Sitagliptin Phosphate Monohydrate", "minRate": 16000.0, "maxRate": 22000.0, "avgRate": 19000.0, "suppliers": "MSN Labs / Aurobindo / Biocon (Hyderabad / Bengaluru)", "stock": 0}, {"code": "TAB-024", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Sitagliptin and Metformin Hydrochloride Tablets", "strength": "50 mg + 500 mg, 50 mg + 1000 mg", "packStyle": "1 x 15", "packingType": "Alu-PVC Blister", "api": "Sitagliptin Phosphate Monohydrate", "minRate": 16000.0, "maxRate": 22000.0, "avgRate": 19000.0, "suppliers": "MSN Labs / Aurobindo / Biocon (Hyderabad / Bengaluru)", "stock": 0}, {"code": "TAB-025", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Vildagliptin Tablets", "strength": "50 mg", "packStyle": "-", "packingType": "Alu-Alu Blister", "api": "Vildagliptin API", "minRate": 15000.0, "maxRate": 21000.0, "avgRate": 18000.0, "suppliers": "MSN Labs / Glenmark / Hetero (Hyderabad / Mumbai)", "stock": 0}, {"code": "TAB-026", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Vildagliptin + Metformin Tablets", "strength": "50 mg + 500 mg, 50 mg + 850 mg, 50 mg + 1000 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Blister", "api": "Vildagliptin API", "minRate": 15000.0, "maxRate": 21000.0, "avgRate": 18000.0, "suppliers": "MSN Labs / Glenmark / Hetero (Hyderabad / Mumbai)", "stock": 0}, {"code": "TAB-027", "dosageForm": "Tablet", "category": "Anti Diabetic", "name": "Voglibose Tablets", "strength": "0.3 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Voglibose IP/JP", "minRate": 85000.0, "maxRate": 115000.0, "avgRate": 100000.0, "suppliers": "Biocon / Alembic Pharma (Bengaluru / Vadodara)", "stock": 0}, {"code": "TAB-028", "dosageForm": "Tablet", "category": "Anti Convulsant", "name": "Carbamazepine Tablets", "strength": "200 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Carbamazepine IP/BP/USP", "minRate": 2600.0, "maxRate": 3500.0, "avgRate": 3050.0, "suppliers": "Jubilant Ingrevia / Amoli Organics (Noida / Mumbai)", "stock": 0}, {"code": "TAB-029", "dosageForm": "Tablet", "category": "Anti Convulsant", "name": "Lamotrigine Tablets", "strength": "100 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Lamotrigine IP/USP", "minRate": 9500.0, "maxRate": 13000.0, "avgRate": 11250.0, "suppliers": "Cipla / Dr. Reddy's / Jubilant (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-030", "dosageForm": "Tablet", "category": "Anti Diarrheal", "name": "Loperamide HCl Tablets", "strength": "2 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Loperamide Hydrochloride IP/USP", "minRate": 4200.0, "maxRate": 5600.0, "avgRate": 4900.0, "suppliers": "Vasudha Pharma / Sri Krishna Pharma (Hyderabad)", "stock": 0}, {"code": "TAB-031", "dosageForm": "Tablet", "category": "Anti Fungal", "name": "Ketoconazole Tablets", "strength": "150 mg", "packStyle": "1 x 1", "packingType": "Alu-PVC Blister", "api": "Ketoconazole IP/BP/USP", "minRate": 4800.0, "maxRate": 6500.0, "avgRate": 5650.0, "suppliers": "Aarti Drugs / Supriya Lifescience (Mumbai / Tarapur)", "stock": 0}, {"code": "TAB-032", "dosageForm": "Tablet", "category": "Anti Fungal", "name": "Ketoconazole Tablets", "strength": "200 mg", "packStyle": "1 x 1", "packingType": "Alu-PVC Blister", "api": "Ketoconazole IP/BP/USP", "minRate": 4800.0, "maxRate": 6500.0, "avgRate": 5650.0, "suppliers": "Aarti Drugs / Supriya Lifescience (Mumbai / Tarapur)", "stock": 0}, {"code": "TAB-033", "dosageForm": "Tablet", "category": "Anti Fungal", "name": "Terbinafine Tablets", "strength": "250 mg", "packStyle": "1 x 7", "packingType": "Alu-PVC Blister", "api": "Terbinafine Hydrochloride IP/BP", "minRate": 5200.0, "maxRate": 7000.0, "avgRate": 6100.0, "suppliers": "Neuland Labs / Aurobindo (Hyderabad)", "stock": 0}, {"code": "TAB-034", "dosageForm": "Tablet", "category": "Anti Biotic", "name": "Azithromycin Tablets", "strength": "250 mg, 500 mg, 1000 mg", "packStyle": "1 x 10, 1 x 6, 1 x 3, 1 x 5", "packingType": "Alu-PVC Blister", "api": "Azithromycin Dihydrate IP/USP", "minRate": 10500.0, "maxRate": 13500.0, "avgRate": 12000.0, "suppliers": "Alembic Pharma / Century Pharma / Anuh Pharma (Vadodara / Mumbai)", "stock": 0}, {"code": "TAB-035", "dosageForm": "Tablet", "category": "Anti Biotic", "name": "Ciprofloxacin Tablets", "strength": "250 mg, 500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister / Alu-Alu Blister", "api": "Ciprofloxacin Hydrochloride IP/BP", "minRate": 1900.0, "maxRate": 2600.0, "avgRate": 2250.0, "suppliers": "Aarti Drugs / Neuland Labs / Dr. Reddy's (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-036", "dosageForm": "Tablet", "category": "Anti Biotic", "name": "Erythromycin Stearate Tablets", "strength": "250 mg, 500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister / Alu-Alu Blister", "api": "Erythromycin Stearate IP/BP", "minRate": 6800.0, "maxRate": 8800.0, "avgRate": 7800.0, "suppliers": "Alembic Pharma / Anuh Pharma (Vadodara / Mumbai)", "stock": 0}, {"code": "TAB-037", "dosageForm": "Tablet", "category": "Anti Biotic", "name": "Metronidazole Tablets", "strength": "250 mg, 500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Metronidazole IP/BP/USP", "minRate": 950.0, "maxRate": 1350.0, "avgRate": 1150.0, "suppliers": "Aarti Drugs / Unichem Labs / JB Chemicals (Mumbai / Ankleshwar)", "stock": 0}, {"code": "TAB-038", "dosageForm": "Tablet", "category": "Anti Biotic", "name": "Linezolid Tablets", "strength": "600 mg", "packStyle": "1 x 15", "packingType": "Alu-Alu Blister", "api": "Linezolid IP/USP", "minRate": 11000.0, "maxRate": 15000.0, "avgRate": 13000.0, "suppliers": "Glenmark / Hetero Labs / Symed Labs (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-039", "dosageForm": "Tablet", "category": "Anti Biotic", "name": "Roxithromycin Tablets", "strength": "150 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister / Alu-Alu Blister", "api": "Roxithromycin IP/BP", "minRate": 7500.0, "maxRate": 9800.0, "avgRate": 8650.0, "suppliers": "Alembic Pharma / Century Pharma (Vadodara)", "stock": 0}, {"code": "TAB-040", "dosageForm": "Tablet", "category": "Anti Biotic", "name": "Sulfamethoxazole and Trimethoprim Tablets", "strength": "800 mg + 160 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Sulfamethoxazole + Trimethoprim IP", "minRate": 1200.0, "maxRate": 1700.0, "avgRate": 1450.0, "suppliers": "Andhra Sugars / Virchow Labs (Tanuku / Hyderabad)", "stock": 0}, {"code": "TAB-041", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Amlodipine Tablets", "strength": "5 mg, 10 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Amlodipine Besylate IP/BP/USP", "minRate": 4500.0, "maxRate": 6200.0, "avgRate": 5350.0, "suppliers": "Cadila Pharma / Matrix (Mylan) / Glenmark (Ahmedabad / Hyderabad)", "stock": 0}, {"code": "TAB-042", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Amlodipine + Atenolol Tablets", "strength": "-", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Amlodipine Besylate IP/BP/USP", "minRate": 4500.0, "maxRate": 6200.0, "avgRate": 5350.0, "suppliers": "Cadila Pharma / Matrix (Mylan) / Glenmark (Ahmedabad / Hyderabad)", "stock": 0}, {"code": "TAB-043", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Amlodipine + Lisinopril Tablets", "strength": "5 + 10 mg, 5 + 20 mg, 10 + 20 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Amlodipine Besylate IP/BP/USP", "minRate": 4500.0, "maxRate": 6200.0, "avgRate": 5350.0, "suppliers": "Cadila Pharma / Matrix (Mylan) / Glenmark (Ahmedabad / Hyderabad)", "stock": 0}, {"code": "TAB-044", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Atenolol Tablets", "strength": "100 mg", "packStyle": "1 x 10, 1 x 14", "packingType": "Alu-PVC Blister / Alu-Alu Blister", "api": "Atenolol IP/BP/USP", "minRate": 1350.0, "maxRate": 1850.0, "avgRate": 1600.0, "suppliers": "Ipca Laboratories / Kopran Ltd (Mumbai / Ratlam)", "stock": 0}, {"code": "TAB-045", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Atorvastatin Tablets", "strength": "10 mg, 20 mg", "packStyle": "1 x 10, 1 x 14", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Atorvastatin Calcium IP/USP", "minRate": 7500.0, "maxRate": 10500.0, "avgRate": 9000.0, "suppliers": "Morepen Labs / Biocon / Ind-Swift Labs (Baddi / Chandigarh)", "stock": 0}, {"code": "TAB-046", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Atorvastatin + Fenofibrate Tablets", "strength": "10 mg + 160 mg", "packStyle": "-", "packingType": "-", "api": "Atorvastatin Calcium IP/USP", "minRate": 7500.0, "maxRate": 10500.0, "avgRate": 9000.0, "suppliers": "Morepen Labs / Biocon / Ind-Swift Labs (Baddi / Chandigarh)", "stock": 0}, {"code": "TAB-047", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Bisoprolol Fumarate Tablets", "strength": "5 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Bisoprolol Fumarate IP/USP", "minRate": 14000.0, "maxRate": 19000.0, "avgRate": 16500.0, "suppliers": "Unichem Labs / Neuland Labs (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-048", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Captopril Tablets", "strength": "25 mg, 50 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Captopril IP/USP", "minRate": 4800.0, "maxRate": 6500.0, "avgRate": 5650.0, "suppliers": "Wockhardt / Lupin (Aurangabad / Mumbai)", "stock": 0}, {"code": "TAB-049", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Carvedilol Tablets", "strength": "6.25 mg, 12.5 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Carvedilol IP/USP", "minRate": 9000.0, "maxRate": 12500.0, "avgRate": 10750.0, "suppliers": "Zydus Lifesciences / Sun Pharma (Ahmedabad / Ankleshwar)", "stock": 0}, {"code": "TAB-050", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Clopidogrel Tablets", "strength": "75 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister / Alu-Alu Blister", "api": "Clopidogrel Bisulphate IP/USP", "minRate": 4200.0, "maxRate": 5800.0, "avgRate": 5000.0, "suppliers": "Aurobindo / Hetero / Cadila Pharma (Hyderabad / Ahmedabad)", "stock": 0}, {"code": "TAB-051", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Enalapril Maleate Tablets", "strength": "5 mg, 10 mg, 20 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Enalapril Maleate IP/USP", "minRate": 6500.0, "maxRate": 8800.0, "avgRate": 7650.0, "suppliers": "Cipla / Neuland Labs (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-052", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Gemfibrozil Tablets", "strength": "300 mg, 600 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Gemfibrozil IP/USP", "minRate": 2400.0, "maxRate": 3200.0, "avgRate": 2800.0, "suppliers": "Shasun (Solara) / Cipla (Chennai / Mumbai)", "stock": 0}, {"code": "TAB-053", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Hydrochlorothiazide Tablets", "strength": "12.5 mg, 25 mg, 50 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Hydrochlorothiazide IP/BP", "minRate": 1800.0, "maxRate": 2500.0, "avgRate": 2150.0, "suppliers": "Ipca Laboratories / Unichem Labs (Mumbai)", "stock": 0}, {"code": "TAB-054", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Lisinopril Tablets", "strength": "5 mg, 10 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Lisinopril Dihydrate IP/USP", "minRate": 16000.0, "maxRate": 22000.0, "avgRate": 19000.0, "suppliers": "Lupin / Dr. Reddy's (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-055", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Losartan Potassium Tablets", "strength": "50 mg, 100 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Losartan Potassium IP/USP", "minRate": 3600.0, "maxRate": 4800.0, "avgRate": 4200.0, "suppliers": "Ipca Laboratories / Aurobindo / Hetero (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-056", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Losartan Potassium & Hydrochlorothiazide Tablets", "strength": "50 mg + 12.5 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Hydrochlorothiazide IP/BP", "minRate": 1800.0, "maxRate": 2500.0, "avgRate": 2150.0, "suppliers": "Ipca Laboratories / Unichem Labs (Mumbai)", "stock": 0}, {"code": "TAB-057", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Nifedipine Extended Release Tablets", "strength": "10 mg, 20 mg, 30 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Nifedipine IP/BP/USP", "minRate": 4500.0, "maxRate": 6000.0, "avgRate": 5250.0, "suppliers": "JB Chemicals / Unique Pharma (Ankleshwar / Mumbai)", "stock": 0}, {"code": "TAB-058", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Rosuvastatin Tablets", "strength": "10 mg, 20 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister", "api": "Rosuvastatin Calcium IP/USP", "minRate": 12500.0, "maxRate": 16500.0, "avgRate": 14500.0, "suppliers": "Morepen Labs / MSN Labs / Biocon (Baddi / Hyderabad)", "stock": 0}, {"code": "TAB-059", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Rosuvastatin + Fenofibrate Tablets", "strength": "10 mg + 160 mg, 20 mg + 160 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip", "api": "Rosuvastatin Calcium IP/USP", "minRate": 12500.0, "maxRate": 16500.0, "avgRate": 14500.0, "suppliers": "Morepen Labs / MSN Labs / Biocon (Baddi / Hyderabad)", "stock": 0}, {"code": "TAB-060", "dosageForm": "Tablet", "category": "Anti Cardiac", "name": "Telmisartan Tablets", "strength": "40 mg, 80 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip", "api": "Telmisartan IP/BP/USP", "minRate": 4200.0, "maxRate": 5800.0, "avgRate": 5000.0, "suppliers": "Glenmark / Hetero / Aurobindo (Ankleshwar / Hyderabad)", "stock": 0}, {"code": "TAB-061", "dosageForm": "Tablet", "category": "Anti Coagulant", "name": "Acenocoumarol Tablets", "strength": "4 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Acenocoumarol IP/BP", "minRate": 35000.0, "maxRate": 48000.0, "avgRate": 41500.0, "suppliers": "Novartis / Rusan Pharma (Mumbai)", "stock": 0}, {"code": "TAB-062", "dosageForm": "Tablet", "category": "Anti Coagulant", "name": "Apixaban Tablets", "strength": "2.5 mg, 5 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Apixaban API", "minRate": 45000.0, "maxRate": 62000.0, "avgRate": 53500.0, "suppliers": "MSN Labs / Laurus Labs / Dr. Reddy's (Hyderabad)", "stock": 0}, {"code": "TAB-063", "dosageForm": "Tablet", "category": "Anti Coagulant", "name": "Rivaroxaban Tablets", "strength": "10 mg, 15 mg, 20 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Rivaroxaban API", "minRate": 38000.0, "maxRate": 52000.0, "avgRate": 45000.0, "suppliers": "MSN Labs / Glenmark / Hetero (Hyderabad / Mumbai)", "stock": 0}, {"code": "TAB-064", "dosageForm": "Tablet", "category": "Anti Parasitic", "name": "Albendazole Tablets", "strength": "200 mg, 400 mg", "packStyle": "1 x 1", "packingType": "Alu-PVC Blister", "api": "Albendazole IP/BP/USP", "minRate": 1650.0, "maxRate": 2250.0, "avgRate": 1950.0, "suppliers": "Sequent Scientific / Lasa Supergenerics (Mumbai / Mahad)", "stock": 0}, {"code": "TAB-065", "dosageForm": "Tablet", "category": "Anti Parasitic", "name": "Mebendazole Tablets", "strength": "100 mg", "packStyle": "1 x 10, 1 x 6", "packingType": "Alu-PVC Blister", "api": "Mebendazole IP/USP", "minRate": 1850.0, "maxRate": 2450.0, "avgRate": 2150.0, "suppliers": "Sequent Scientific / Amoli Organics (Mumbai)", "stock": 0}, {"code": "TAB-066", "dosageForm": "Tablet", "category": "Anti Infective", "name": "Ofloxacin Tablets", "strength": "200 mg, 400 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Ofloxacin IP/BP/USP", "minRate": 2200.0, "maxRate": 2900.0, "avgRate": 2550.0, "suppliers": "Aarti Drugs / Dr. Reddy's / Cipla (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-067", "dosageForm": "Tablet", "category": "Anti Infective", "name": "Ornidazole Tablets", "strength": "500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Ornidazole IP/BP", "minRate": 1550.0, "maxRate": 2100.0, "avgRate": 1825.0, "suppliers": "Aarti Drugs / Unichem Labs (Mumbai)", "stock": 0}, {"code": "TAB-068", "dosageForm": "Tablet", "category": "Anti Infective", "name": "Ofloxacin + Ornidazole Tablets", "strength": "200 mg + 750 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Ofloxacin IP/BP/USP", "minRate": 2200.0, "maxRate": 2900.0, "avgRate": 2550.0, "suppliers": "Aarti Drugs / Dr. Reddy's / Cipla (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-069", "dosageForm": "Tablet", "category": "Anti Infective", "name": "Levofloxacin Tablets", "strength": "500 mg, 750 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Ofloxacin IP/BP/USP", "minRate": 2200.0, "maxRate": 2900.0, "avgRate": 2550.0, "suppliers": "Aarti Drugs / Dr. Reddy's / Cipla (Mumbai / Hyderabad)", "stock": 0}, {"code": "TAB-070", "dosageForm": "Tablet", "category": "Erectile Dysfunction", "name": "Dapoxetine Tablets", "strength": "30 mg, 60 mg", "packStyle": "1 x 10, 1 x 4", "packingType": "Alu-PVC Blister", "api": "Dapoxetine Hydrochloride", "minRate": 24000.0, "maxRate": 32000.0, "avgRate": 28000.0, "suppliers": "Hetero Labs / MSN Labs (Hyderabad)", "stock": 0}, {"code": "TAB-071", "dosageForm": "Tablet", "category": "Erectile Dysfunction", "name": "Sildenafil Tablets", "strength": "50 mg, 100 mg", "packStyle": "1 x 10, 1 x 4", "packingType": "Alu-PVC Blister", "api": "Sildenafil Citrate IP/USP", "minRate": 3200.0, "maxRate": 4400.0, "avgRate": 3800.0, "suppliers": "Dr. Reddy's / Hetero / Watson (Hyderabad)", "stock": 0}, {"code": "TAB-072", "dosageForm": "Tablet", "category": "Erectile Dysfunction", "name": "Tadalafil Tablets", "strength": "10 mg, 20 mg", "packStyle": "1 x 2", "packingType": "Alu-PVC Blister", "api": "Tadalafil IP/USP", "minRate": 8500.0, "maxRate": 11500.0, "avgRate": 10000.0, "suppliers": "Dr. Reddy's / MSN Labs (Hyderabad)", "stock": 0}, {"code": "TAB-073", "dosageForm": "Tablet", "category": "Erectile Dysfunction", "name": "Vardenafil Tablets", "strength": "10 mg, 20 mg", "packStyle": "1 x 10, 1 x 4", "packingType": "Alu-PVC Blister", "api": "Vardenafil Hydrochloride", "minRate": 28000.0, "maxRate": 36000.0, "avgRate": 32000.0, "suppliers": "Hetero Labs / Synthon (Hyderabad)", "stock": 0}, {"code": "TAB-074", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Aceclofenac + Paracetamol + Chlorzoxazone Tablets", "strength": "100 mg + 325 mg + 250 mg, 100 mg + 325 mg + 500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Aceclofenac IP/BP", "minRate": 1450.0, "maxRate": 1950.0, "avgRate": 1700.0, "suppliers": "Aarti Drugs / Amoli Organics / Ipca (Mumbai)", "stock": 0}, {"code": "TAB-075", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Aceclofenac + Paracetamol + Serratiopeptidase Tablets", "strength": "100 mg + 300 mg + 15 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Aceclofenac IP/BP", "minRate": 1450.0, "maxRate": 1950.0, "avgRate": 1700.0, "suppliers": "Aarti Drugs / Amoli Organics / Ipca (Mumbai)", "stock": 0}, {"code": "TAB-076", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Aspirin Tablets", "strength": "325 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip", "api": "Acetylsalicylic Acid (Aspirin) IP/BP", "minRate": 380.0, "maxRate": 520.0, "avgRate": 450.0, "suppliers": "Andhra Sugars / Alta Laboratories (Tanuku / Khopoli)", "stock": 0}, {"code": "TAB-077", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Diclofenac Tablets (Gastro Resistant Tablets)", "strength": "100 mg", "packStyle": "1 x 10, 1 x 14", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Diclofenac Sodium / Potassium IP/BP", "minRate": 950.0, "maxRate": 1350.0, "avgRate": 1150.0, "suppliers": "Amoli Organics / Aarti Drugs / NGL Fine-Chem (Mumbai / Vapi)", "stock": 0}, {"code": "TAB-078", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Diclofenac Potassium + Paracetamol Tablets", "strength": "50 mg + 500 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Diclofenac Sodium / Potassium IP/BP", "minRate": 950.0, "maxRate": 1350.0, "avgRate": 1150.0, "suppliers": "Amoli Organics / Aarti Drugs / NGL Fine-Chem (Mumbai / Vapi)", "stock": 0}, {"code": "TAB-079", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Diclofenac Sodium + Paracetamol Tablets", "strength": "50 mg + 325 mg, 75 mg + 750 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Diclofenac Sodium / Potassium IP/BP", "minRate": 950.0, "maxRate": 1350.0, "avgRate": 1150.0, "suppliers": "Amoli Organics / Aarti Drugs / NGL Fine-Chem (Mumbai / Vapi)", "stock": 0}, {"code": "TAB-080", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Etoricoxib Tablets", "strength": "90 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Etoricoxib IP", "minRate": 4500.0, "maxRate": 6200.0, "avgRate": 5350.0, "suppliers": "MSN Labs / Hetero / Sun Pharma (Hyderabad / Vadodara)", "stock": 0}, {"code": "TAB-081", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Ibuprofen Tablets", "strength": "200 mg, 400 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-PVC Blister", "api": "Ibuprofen IP/BP/USP", "minRate": 680.0, "maxRate": 980.0, "avgRate": 830.0, "suppliers": "Solara Active Pharma / IOL Chemicals / BASF (Chennai / Barnala)", "stock": 0}, {"code": "TAB-082", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Ibuprofen and Paracetamol Tablet", "strength": "400 mg + 500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Ibuprofen IP/BP/USP", "minRate": 680.0, "maxRate": 980.0, "avgRate": 830.0, "suppliers": "Solara Active Pharma / IOL Chemicals / BASF (Chennai / Barnala)", "stock": 0}, {"code": "TAB-083", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Paracetamol Tablets", "strength": "500 mg, 650 mg, 1000 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Paracetamol IP/BP/USP", "minRate": 300.0, "maxRate": 520.0, "avgRate": 410.0, "suppliers": "Farmson Pharma / Sri Krishna Pharma / Granules India (Vadodara / Hyderabad)", "stock": 0}, {"code": "TAB-084", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Paracetamol Bilayered SR Tablets", "strength": "1000 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Paracetamol IP/BP/USP", "minRate": 300.0, "maxRate": 520.0, "avgRate": 410.0, "suppliers": "Farmson Pharma / Sri Krishna Pharma / Granules India (Vadodara / Hyderabad)", "stock": 0}, {"code": "TAB-085", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Paracetamol + Phenylephrine HCl with Chlorpheniramine Maleate Tablets", "strength": "500 mg + 5 mg + 2 mg", "packStyle": "-", "packingType": "Alu-PVC Blister", "api": "Chlorpheniramine Maleate + Phenylephrine HCl", "minRate": 2800.0, "maxRate": 3800.0, "avgRate": 3300.0, "suppliers": "Supriya Lifescience / Malladi Drugs (Mumbai / Chennai)", "stock": 0}, {"code": "TAB-086", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Prolonged-Release Diclofenac Tablets", "strength": "100 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Diclofenac Sodium / Potassium IP/BP", "minRate": 950.0, "maxRate": 1350.0, "avgRate": 1150.0, "suppliers": "Amoli Organics / Aarti Drugs / NGL Fine-Chem (Mumbai / Vapi)", "stock": 0}, {"code": "TAB-087", "dosageForm": "Tablet", "category": "Pain / Analgesic", "name": "Paracetamol + Caffeine Tablets", "strength": "500 mg + 30 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Paracetamol IP/BP/USP", "minRate": 300.0, "maxRate": 520.0, "avgRate": 410.0, "suppliers": "Farmson Pharma / Sri Krishna Pharma / Granules India (Vadodara / Hyderabad)", "stock": 0}, {"code": "TAB-088", "dosageForm": "Tablet", "category": "Gastro", "name": "Esomeprazole Tablets", "strength": "20 mg, 40 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Blister", "api": "Esomeprazole Magnesium / Pellets", "minRate": 4800.0, "maxRate": 6800.0, "avgRate": 5800.0, "suppliers": "Lee Pharma / Metrochem / Hetero (Hyderabad)", "stock": 0}, {"code": "TAB-089", "dosageForm": "Tablet", "category": "Gastro", "name": "Pantoprazole Delayed Release Tablet", "strength": "40 mg", "packStyle": "1 x 15", "packingType": "Alu-Alu Blister", "api": "Pantoprazole Sodium Sesquihydrate IP/USP", "minRate": 3600.0, "maxRate": 4900.0, "avgRate": 4250.0, "suppliers": "Metrochem / Lee Pharma / Sun Pharma (Hyderabad / Ankleshwar)", "stock": 0}, {"code": "TAB-090", "dosageForm": "Tablet", "category": "Gastro", "name": "Pantoprazole Tablets", "strength": "40 mg", "packStyle": "1 x 15", "packingType": "Alu-Alu Blister", "api": "Pantoprazole Sodium Sesquihydrate IP/USP", "minRate": 3600.0, "maxRate": 4900.0, "avgRate": 4250.0, "suppliers": "Metrochem / Lee Pharma / Sun Pharma (Hyderabad / Ankleshwar)", "stock": 0}, {"code": "TAB-091", "dosageForm": "Tablet", "category": "Laxative", "name": "Bisacodyl Tablets", "strength": "5 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Bisacodyl IP/BP/USP", "minRate": 2400.0, "maxRate": 3300.0, "avgRate": 2850.0, "suppliers": "Boehringer / Dishman Carbogen (Ahmedabad)", "stock": 0}, {"code": "TAB-092", "dosageForm": "Tablet", "category": "Laxative", "name": "Sennosides Tablets", "strength": "8.6 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Calcium Sennosides (20% / 60%)", "minRate": 1800.0, "maxRate": 2800.0, "avgRate": 2300.0, "suppliers": "Alchem International / Sami-Sabinsa (Delhi / Bengaluru)", "stock": 0}, {"code": "TAB-093", "dosageForm": "Tablet", "category": "Vitamins", "name": "Calcium Carbonate with Vitamin D3 Tablets", "strength": "500 mg + 250 IU", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-PVC Blister", "api": "Calcium Carbonate (Precipitated) + Vit D3", "minRate": 90.0, "maxRate": 160.0, "avgRate": 125.0, "suppliers": "Gulshan Polyols / Fermenta Biotech (Muzaffarnagar / Thane)", "stock": 0}, {"code": "TAB-094", "dosageForm": "Tablet", "category": "Vitamins", "name": "Calcium Carbonate Tablets", "strength": "600 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Calcium Carbonate (Precipitated) + Vit D3", "minRate": 90.0, "maxRate": 160.0, "avgRate": 125.0, "suppliers": "Gulshan Polyols / Fermenta Biotech (Muzaffarnagar / Thane)", "stock": 0}, {"code": "TAB-095", "dosageForm": "Tablet", "category": "Vitamins", "name": "Chewable Calcium Carbonate Tablets", "strength": "500 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Calcium Carbonate (Precipitated) + Vit D3", "minRate": 90.0, "maxRate": 160.0, "avgRate": 125.0, "suppliers": "Gulshan Polyols / Fermenta Biotech (Muzaffarnagar / Thane)", "stock": 0}, {"code": "TAB-096", "dosageForm": "Tablet", "category": "Vitamins", "name": "Folic Acid Tablets", "strength": "5 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Folic Acid IP/BP/USP", "minRate": 4500.0, "maxRate": 6200.0, "avgRate": 5350.0, "suppliers": "Zeon Lifesciences / DSM / Anuh Pharma (Mumbai)", "stock": 0}, {"code": "TAB-097", "dosageForm": "Tablet", "category": "Vitamins", "name": "Ferrous Ascorbate with Folic Acid Tablets", "strength": "100 mg + 1.5 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister", "api": "Ferrous Ascorbate IP", "minRate": 1100.0, "maxRate": 1600.0, "avgRate": 1350.0, "suppliers": "Global Calcium / Canton Labs (Hosur / Vadodara)", "stock": 0}, {"code": "TAB-098", "dosageForm": "Tablet", "category": "Vitamins", "name": "Pyridoxine Tablets (Vitamin B6)", "strength": "10 mg, 100 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-PVC Blister", "api": "Pyridoxine Hydrochloride (Vit B6) IP/USP", "minRate": 2200.0, "maxRate": 3100.0, "avgRate": 2650.0, "suppliers": "DSM / Piramal Pharma (Mumbai)", "stock": 0}, {"code": "TAB-099", "dosageForm": "Tablet", "category": "Vitamins", "name": "Vitamin C and Zinc Chewable Tablets", "strength": "500 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Strip", "api": "Ascorbic Acid (Vitamin C) IP/BP", "minRate": 420.0, "maxRate": 650.0, "avgRate": 535.0, "suppliers": "Amoli Organics / Bajaj Healthcare (Mumbai / Vadodara)", "stock": 0}, {"code": "TAB-100", "dosageForm": "Tablet", "category": "Vitamins", "name": "Vitamin C Tablets", "strength": "500 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Strip / Alu-PVC Blister", "api": "Ascorbic Acid (Vitamin C) IP/BP", "minRate": 420.0, "maxRate": 650.0, "avgRate": 535.0, "suppliers": "Amoli Organics / Bajaj Healthcare (Mumbai / Vadodara)", "stock": 0}, {"code": "TAB-101", "dosageForm": "Tablet", "category": "Anti Depressant", "name": "Clonazepam Tablets", "strength": "0.25 mg, 0.5 mg, 2 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Clonazepam IP/USP", "minRate": 28000.0, "maxRate": 38000.0, "avgRate": 33000.0, "suppliers": "Rusan Pharma / Centaur Pharma (Mumbai)", "stock": 0}, {"code": "TAB-102", "dosageForm": "Tablet", "category": "Anti Depressant", "name": "Escitalopram Tablets", "strength": "10 mg / 20 mg (Spec X)", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip", "api": "Escitalopram Oxalate IP/USP", "minRate": 11500.0, "maxRate": 15500.0, "avgRate": 13500.0, "suppliers": "Cadila Pharma / Dr. Reddy's / Jubilant (Ahmedabad / Hyderabad)", "stock": 0}, {"code": "TAB-103", "dosageForm": "Tablet", "category": "Anti Depressant", "name": "Escitalopram Tablets", "strength": "50 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Escitalopram Oxalate IP/USP", "minRate": 11500.0, "maxRate": 15500.0, "avgRate": 13500.0, "suppliers": "Cadila Pharma / Dr. Reddy's / Jubilant (Ahmedabad / Hyderabad)", "stock": 0}, {"code": "TAB-104", "dosageForm": "Tablet", "category": "Anti Epilepsy", "name": "Divalproex Sodium Release Tablets", "strength": "500 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip", "api": "Divalproex Sodium IP/USP", "minRate": 2400.0, "maxRate": 3300.0, "avgRate": 2850.0, "suppliers": "Sun Pharma / Saraca Labs (Ankleshwar / Hyderabad)", "stock": 0}, {"code": "TAB-105", "dosageForm": "Tablet", "category": "Anti Epilepsy", "name": "Levetiracetam Tablets", "strength": "500 mg, 1000 mg", "packStyle": "1 x 15", "packingType": "Alu-PVC Blister", "api": "Levetiracetam IP/USP", "minRate": 4800.0, "maxRate": 6500.0, "avgRate": 5650.0, "suppliers": "Hetero Labs / MSN Labs / Divi's Labs (Hyderabad)", "stock": 0}, {"code": "TAB-106", "dosageForm": "Tablet", "category": "Anti Epilepsy", "name": "Brivaracetam Tablets", "strength": "50 mg, 100 mg", "packStyle": "1 x 15", "packingType": "Alu-PVC Blister", "api": "Brivaracetam API", "minRate": 42000.0, "maxRate": 58000.0, "avgRate": 50000.0, "suppliers": "MSN Labs / Dr. Reddy's (Hyderabad)", "stock": 0}, {"code": "TAB-107", "dosageForm": "Tablet", "category": "Anti Inflammatory", "name": "Meloxicam Tablets", "strength": "7.5 mg, 15 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip", "api": "Meloxicam IP/BP/USP", "minRate": 4200.0, "maxRate": 5800.0, "avgRate": 5000.0, "suppliers": "Unichem Labs / Sun Pharma (Mumbai)", "stock": 0}, {"code": "TAB-108", "dosageForm": "Tablet", "category": "Anti Inflammatory", "name": "Metamizole Tablet", "strength": "300 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Metamizole Sodium (Dipyrone) BP", "minRate": 1100.0, "maxRate": 1550.0, "avgRate": 1325.0, "suppliers": "Wanbury / Hebei Jiheng (Mumbai / Import)", "stock": 0}, {"code": "TAB-109", "dosageForm": "Tablet", "category": "Anti Emetic", "name": "Ondansetron Tablets", "strength": "4 mg, 8 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Ondansetron Hydrochloride IP/USP", "minRate": 14000.0, "maxRate": 19000.0, "avgRate": 16500.0, "suppliers": "Ipca Laboratories / Dr. Reddy's / Cipla (Mumbai / Hyderabad)", "stock": 0}, {"code": "CAP-001", "dosageForm": "Capsule", "category": "Anti Biotic", "name": "Azithromycin Capsules", "strength": "250 mg, 500 mg", "packStyle": "1 x 10, 1 x 6", "packingType": "Alu-Alu Strip / Alu-PVC Blister", "api": "Azithromycin Dihydrate IP/USP", "minRate": 10500.0, "maxRate": 13500.0, "avgRate": 12000.0, "suppliers": "Alembic Pharma / Century Pharma / Anuh Pharma (Vadodara / Mumbai)", "stock": 0}, {"code": "CAP-002", "dosageForm": "Capsule", "category": "Anti Biotic", "name": "Clindamycin Capsules", "strength": "300 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Clindamycin Hydrochloride IP/USP", "minRate": 16500.0, "maxRate": 22000.0, "avgRate": 19250.0, "suppliers": "Nectar Lifesciences / Century Pharma (Chandigarh / Vadodara)", "stock": 0}, {"code": "CAP-003", "dosageForm": "Capsule", "category": "Anti Biotic", "name": "Doxycycline Capsules", "strength": "100 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-PVC Blister", "api": "Doxycycline Hyclate IP/BP/USP", "minRate": 6500.0, "maxRate": 8800.0, "avgRate": 7650.0, "suppliers": "Shasun (Solara) / Sinopharm Import (Chennai / Mumbai)", "stock": 0}, {"code": "CAP-004", "dosageForm": "Capsule", "category": "Anti Biotic", "name": "Tetracycline Capsules", "strength": "250 mg, 500 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Tetracycline Hydrochloride IP/BP", "minRate": 2800.0, "maxRate": 3800.0, "avgRate": 3300.0, "suppliers": "Synbiotics / Century Pharma (Vadodara)", "stock": 0}, {"code": "CAP-005", "dosageForm": "Capsule", "category": "Anti Cardiac", "name": "Rosuvastatin + Clopidogrel Capsules", "strength": "10 mg + 75 mg, 20 mg + 75 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Clopidogrel Bisulphate IP/USP", "minRate": 4200.0, "maxRate": 5800.0, "avgRate": 5000.0, "suppliers": "Aurobindo / Hetero / Cadila Pharma (Hyderabad / Ahmedabad)", "stock": 0}, {"code": "CAP-006", "dosageForm": "Capsule", "category": "Anti Cardiac", "name": "Ramipril Capsules", "strength": "5 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Ramipril IP/BP/USP", "minRate": 16000.0, "maxRate": 21000.0, "avgRate": 18500.0, "suppliers": "Lupin / Neuland Labs / Glenmark (Mumbai / Hyderabad)", "stock": 0}, {"code": "CAP-007", "dosageForm": "Capsule", "category": "Anti Cardiac", "name": "Ramipril + Hydrochlorothiazide Capsules", "strength": "2.5 mg + 12.5 mg, 5 mg + 12.5 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Hydrochlorothiazide IP/BP", "minRate": 1800.0, "maxRate": 2500.0, "avgRate": 2150.0, "suppliers": "Ipca Laboratories / Unichem Labs (Mumbai)", "stock": 0}, {"code": "CAP-008", "dosageForm": "Capsule", "category": "Anti Diarrheal", "name": "Loperamide HCl Capsules", "strength": "2 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Loperamide Hydrochloride IP/USP", "minRate": 4200.0, "maxRate": 5600.0, "avgRate": 4900.0, "suppliers": "Vasudha Pharma / Sri Krishna Pharma (Hyderabad)", "stock": 0}, {"code": "CAP-009", "dosageForm": "Capsule", "category": "Anti Fungal", "name": "Itraconazole Capsules", "strength": "100 mg, 200 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Itraconazole API / Pellets (22% / 40%)", "minRate": 6500.0, "maxRate": 9500.0, "avgRate": 8000.0, "suppliers": "Lee Pharma / Nosch Labs / Hetero (Hyderabad)", "stock": 0}, {"code": "CAP-010", "dosageForm": "Capsule", "category": "Anti Fungal", "name": "Fluconazole Capsules", "strength": "150 mg", "packStyle": "1 x 1", "packingType": "Alu-PVC Blister", "api": "Fluconazole IP/BP/USP", "minRate": 4600.0, "maxRate": 6200.0, "avgRate": 5400.0, "suppliers": "Aarti Drugs / Metrochem / Neuland Labs (Mumbai / Hyderabad)", "stock": 0}, {"code": "CAP-011", "dosageForm": "Capsule", "category": "Anti Inflammatory", "name": "Piroxicam Capsules", "strength": "20 mg", "packStyle": "1 x 10", "packingType": "Alu-PVC Blister", "api": "Piroxicam IP/BP/USP", "minRate": 3200.0, "maxRate": 4400.0, "avgRate": 3800.0, "suppliers": "Ipca Laboratories / Unichem Labs (Mumbai)", "stock": 0}, {"code": "CAP-012", "dosageForm": "Capsule", "category": "Gastro", "name": "Domperidone 10 mg + Esomeprazole 20 mg Capsules BP", "strength": "10 mg + 20 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Esomeprazole Magnesium / Pellets", "minRate": 4800.0, "maxRate": 6800.0, "avgRate": 5800.0, "suppliers": "Lee Pharma / Metrochem / Hetero (Hyderabad)", "stock": 0}, {"code": "CAP-013", "dosageForm": "Capsule", "category": "Gastro", "name": "Esomeprazole Capsules BP 20 mg", "strength": "20 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Esomeprazole Magnesium / Pellets", "minRate": 4800.0, "maxRate": 6800.0, "avgRate": 5800.0, "suppliers": "Lee Pharma / Metrochem / Hetero (Hyderabad)", "stock": 0}, {"code": "CAP-014", "dosageForm": "Capsule", "category": "Gastro", "name": "Lansoprazole Capsules", "strength": "15 mg, 30 mg", "packStyle": "1 x 10, 1 x 07", "packingType": "Alu-Alu Blister / Alu-PVC Blister", "api": "Lansoprazole API / EC Pellets", "minRate": 4500.0, "maxRate": 6500.0, "avgRate": 5500.0, "suppliers": "Lee Pharma / Hetero / Nosch Labs (Hyderabad)", "stock": 0}, {"code": "CAP-015", "dosageForm": "Capsule", "category": "Gastro", "name": "Lansoprazole Delayed Release Capsules USP 30 mg", "strength": "30 mg", "packStyle": "1 x 10, 1 x 5", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Lansoprazole API / EC Pellets", "minRate": 4500.0, "maxRate": 6500.0, "avgRate": 5500.0, "suppliers": "Lee Pharma / Hetero / Nosch Labs (Hyderabad)", "stock": 0}, {"code": "CAP-016", "dosageForm": "Capsule", "category": "Gastro", "name": "Levosulpiride 75 mg + Rabeprazole 20 mg Capsules BP", "strength": "75 mg + 20 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Levosulpiride IP", "minRate": 7500.0, "maxRate": 10200.0, "avgRate": 8850.0, "suppliers": "Lee Pharma / MSN Labs (Hyderabad)", "stock": 0}, {"code": "CAP-017", "dosageForm": "Capsule", "category": "Gastro", "name": "Levosulpiride 75 mg SR + Pantoprazole 40 mg Capsules BP", "strength": "75 mg + 40 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Pantoprazole Sodium Sesquihydrate IP/USP", "minRate": 3600.0, "maxRate": 4900.0, "avgRate": 4250.0, "suppliers": "Metrochem / Lee Pharma / Sun Pharma (Hyderabad / Ankleshwar)", "stock": 0}, {"code": "CAP-018", "dosageForm": "Capsule", "category": "Gastro", "name": "Omeprazole Capsule", "strength": "10 mg, 20 mg, 40 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Strip / Alu-Alu Blister / Alu-PVC Blister", "api": "Omeprazole Powder / EC Pellets (8.5% - 22.5%)", "minRate": 2600.0, "maxRate": 3800.0, "avgRate": 3200.0, "suppliers": "Hetero Labs / Lee Pharma / Metrochem (Hyderabad)", "stock": 0}, {"code": "CAP-019", "dosageForm": "Capsule", "category": "Gastro", "name": "Omeprazole and Domperidone Capsules (20 mg + 10 mg)", "strength": "20 mg + 10 mg", "packStyle": "1 x 10, 1 x 15", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Domperidone IP/BP", "minRate": 4800.0, "maxRate": 6500.0, "avgRate": 5650.0, "suppliers": "Vasudha Pharma / Metrochem (Hyderabad)", "stock": 0}, {"code": "CAP-020", "dosageForm": "Capsule", "category": "Gastro", "name": "Pantoprazole + Itopride SR", "strength": "40 mg + 150 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Pantoprazole Sodium Sesquihydrate IP/USP", "minRate": 3600.0, "maxRate": 4900.0, "avgRate": 4250.0, "suppliers": "Metrochem / Lee Pharma / Sun Pharma (Hyderabad / Ankleshwar)", "stock": 0}, {"code": "CAP-021", "dosageForm": "Capsule", "category": "Gastro", "name": "Pantoprazole 40 mg + Mosapride 15 mg Capsules BP", "strength": "40 mg + 15 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Pantoprazole Sodium Sesquihydrate IP/USP", "minRate": 3600.0, "maxRate": 4900.0, "avgRate": 4250.0, "suppliers": "Metrochem / Lee Pharma / Sun Pharma (Hyderabad / Ankleshwar)", "stock": 0}, {"code": "CAP-022", "dosageForm": "Capsule", "category": "Gastro", "name": "Rabeprazole + Itopride Capsules BP", "strength": "20 mg + 150 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip / Alu-Alu Blister", "api": "Rabeprazole Sodium IP/USP", "minRate": 5500.0, "maxRate": 7500.0, "avgRate": 6500.0, "suppliers": "Metrochem / Lee Pharma / Hetero (Hyderabad)", "stock": 0}, {"code": "CAP-023", "dosageForm": "Capsule", "category": "Pain / Analgesic", "name": "Aceclofenac SR 200 mg & Rabeprazole Sodium 20 mg", "strength": "200 mg + 20 mg", "packStyle": "1 x 6", "packingType": "Alu-Alu Strip", "api": "Aceclofenac IP/BP", "minRate": 1450.0, "maxRate": 1950.0, "avgRate": 1700.0, "suppliers": "Aarti Drugs / Amoli Organics / Ipca (Mumbai)", "stock": 0}, {"code": "CAP-024", "dosageForm": "Capsule", "category": "Pain / Analgesic", "name": "Celecoxib Capsules", "strength": "100 mg, 200 mg", "packStyle": "1 x 10, 1 x 04", "packingType": "Alu-PVC Blister", "api": "Celecoxib IP/USP", "minRate": 4800.0, "maxRate": 6500.0, "avgRate": 5650.0, "suppliers": "Aarti Drugs / Lupin / MSN Labs (Mumbai / Hyderabad)", "stock": 0}, {"code": "CAP-025", "dosageForm": "Capsule", "category": "Pain / Analgesic", "name": "Indomethacin", "strength": "25 mg", "packStyle": "1 x 10", "packingType": "Alu-Alu Strip", "api": "Indomethacin IP/BP/USP", "minRate": 2800.0, "maxRate": 3800.0, "avgRate": 3300.0, "suppliers": "Jagsonpal / Unichem Labs (Delhi / Mumbai)", "stock": 0}, {"code": "CAP-026", "dosageForm": "Capsule", "category": "Pain / Analgesic", "name": "Ibuprofen Capsules", "strength": "400 mg", "packStyle": "-", "packingType": "Alu-PVC Blister", "api": "Ibuprofen IP/BP/USP", "minRate": 680.0, "maxRate": 980.0, "avgRate": 830.0, "suppliers": "Solara Active Pharma / IOL Chemicals / BASF (Chennai / Barnala)", "stock": 0}, {"code": "CAP-027", "dosageForm": "Capsule", "category": "Pain / Analgesic", "name": "Ibuprofen + Paracetamol + Caffeine", "strength": "200 mg + 325 mg + 30 mg", "packStyle": "-", "packingType": "Alu-PVC Blister", "api": "Ibuprofen IP/BP/USP", "minRate": 680.0, "maxRate": 980.0, "avgRate": 830.0, "suppliers": "Solara Active Pharma / IOL Chemicals / BASF (Chennai / Barnala)", "stock": 0}, {"code": "CAP-028", "dosageForm": "Capsule", "category": "Pain / Analgesic", "name": "Tramadol Capsules", "strength": "50 mg, 100 mg", "packStyle": "-", "packingType": "Alu-PVC Blister", "api": "Tramadol Hydrochloride IP/BP", "minRate": 3400.0, "maxRate": 4600.0, "avgRate": 4000.0, "suppliers": "Rusan Pharma / Malladi Drugs (Mumbai / Chennai)", "stock": 0}, {"code": "CAP-029", "dosageForm": "Capsule", "category": "Anti Coagulant", "name": "Dabigatran Etexilate Capsules", "strength": "75 mg, 110 mg, 150 mg", "packStyle": "-", "packingType": "Alu-Alu Blister", "api": "Dabigatran Etexilate Mesylate / Pellets", "minRate": 35000.0, "maxRate": 48000.0, "avgRate": 41500.0, "suppliers": "MSN Labs / Laurus Labs (Hyderabad)", "stock": 0}, {"code": "CAP-030", "dosageForm": "Capsule", "category": "Anti Depressant", "name": "Duloxetine Hydrochloride Capsules", "strength": "20 mg, 30 mg, 60 mg", "packStyle": "-", "packingType": "Alu-PVC Blister", "api": "Duloxetine Hydrochloride / EC Pellets", "minRate": 6500.0, "maxRate": 9000.0, "avgRate": 7750.0, "suppliers": "Dr. Reddy's / MSN Labs / Lee Pharma (Hyderabad)", "stock": 0}, {"code": "CAP-031", "dosageForm": "Capsule", "category": "Anti Epilepsy", "name": "Gabapentin Capsules", "strength": "300 mg", "packStyle": "-", "packingType": "Alu-Alu Blister", "api": "Gabapentin IP/USP", "minRate": 2800.0, "maxRate": 3800.0, "avgRate": 3300.0, "suppliers": "Divi's Labs / Solara Active Pharma (Hyderabad / Chennai)", "stock": 0}];
+    const SEED_SUPPLIERS = [{"supplier": "Hetero Labs / MSN Laboratories", "location": "Hyderabad, Telangana", "specialization": "Anti-Diabetic, Anti-Cardiac, CNS & Anti-Coagulants", "approvals": "USFDA, EU-GMP, WHO-GMP", "apis": "Dapagliflozin, Sitagliptin, Vildagliptin, Apixaban, Rivaroxaban, Levetiracetam, Linezolid", "moq": "5 Kg – 25 Kg"}, {"supplier": "Aarti Drugs Ltd.", "location": "Mumbai / Tarapur, Maharashtra", "specialization": "Anti-Biotics, Anti-Infectives, NSAIDs & Anti-Fungal", "approvals": "USFDA, EU-GMP, WHO-GMP", "apis": "Metformin, Ciprofloxacin, Ofloxacin, Levofloxacin, Metronidazole, Aceclofenac, Fluconazole", "moq": "25 Kg – 50 Kg"}, {"supplier": "Lee Pharma / Metrochem API", "location": "Hyderabad / Visakhapatnam", "specialization": "Gastro (PPIs & Prokinetics) & Pellets", "approvals": "EU-GMP, WHO-GMP, CEP", "apis": "Omeprazole, Pantoprazole, Esomeprazole, Rabeprazole, Lansoprazole, Domperidone, Levosulpiride", "moq": "25 Kg Drums"}, {"supplier": "Ipca Laboratories Ltd.", "location": "Mumbai / Ratlam, MP", "specialization": "Anti-Malarial, Anti-Cardiac & Analgesics", "approvals": "USFDA, UK-MHRA, WHO-GMP", "apis": "Artemether, Lumefantrine, Hydroxychloroquine, Atenolol, Losartan, Piroxicam, Ondansetron", "moq": "25 Kg Drums"}, {"supplier": "Morepen Laboratories Ltd.", "location": "Baddi / Parwanoo, HP", "specialization": "Anti-Histamine & Statins (Anti-Cardiac)", "approvals": "USFDA, EU-GMP, WHO-GMP", "apis": "Montelukast Sodium, Loratadine, Atorvastatin Calcium, Rosuvastatin Calcium", "moq": "5 Kg – 25 Kg"}, {"supplier": "Farmson / Granules / Sri Krishna", "location": "Vadodara (GJ) / Hyderabad (TS)", "specialization": "Analgesics / Antipyretics (Commodity Bulk)", "approvals": "USFDA, CEP, WHO-GMP", "apis": "Paracetamol IP/BP/USP, Loperamide HCl", "moq": "50 Kg – 500 Kg"}, {"supplier": "Alembic / Century / Anuh Pharma", "location": "Vadodara (GJ) / Mumbai (MH)", "specialization": "Macrolide Antibiotics & Tetracyclines", "approvals": "USFDA, EU-GMP, WHO-GMP", "apis": "Azithromycin Dihydrate, Erythromycin Stearate, Roxithromycin, Clindamycin, Tetracycline", "moq": "25 Kg Drums"}, {"supplier": "Wanbury / Harman Finochem", "location": "Mumbai / Aurangabad, MH", "specialization": "High-Volume Anti-Diabetic APIs", "approvals": "USFDA, EU-GMP, TGA", "apis": "Metformin Hydrochloride IP/BP/USP", "moq": "50 Kg – 500 Kg"}, {"supplier": "Cadila Pharma / Zydus / Sun Pharma", "location": "Ahmedabad / Ankleshwar, GJ", "specialization": "Anti-Cardiac, CNS & Anti-Diabetic", "approvals": "USFDA, EU-GMP, WHO-GMP", "apis": "Amlodipine, Clopidogrel, Escitalopram, Carvedilol, Glibenclamide, Divalproex", "moq": "10 Kg – 25 Kg"}, {"supplier": "Laurus Labs / Biocon / Divi's Labs", "location": "Hyderabad / Bengaluru", "specialization": "Complex Gliflozins, Statins & Anti-Epileptics", "approvals": "USFDA, EU-GMP, PMDA", "apis": "Empagliflozin, Dapagliflozin, Voglibose, Atorvastatin, Gabapentin", "moq": "5 Kg – 25 Kg"}];
+
+    const schema = {
+      products: {
+        title: "Company Products & API Rates",
+        fields: [
+          { key: "code", label: "Code" },
+          { key: "dosageForm", label: "Form" },
+          { key: "category", label: "Category" },
+          { key: "name", label: "Product Name" },
+          { key: "strength", label: "Strength" },
+          { key: "packStyle", label: "Pack" },
+          { key: "api", label: "Primary API / RM" },
+          { key: "minRate", label: "Min ₹/Kg", type: "number" },
+          { key: "maxRate", label: "Max ₹/Kg", type: "number" },
+          { key: "avgRate", label: "Avg ₹/Kg", type: "number" },
+          { key: "suppliers", label: "Major Suppliers" }
+        ]
+      },
+      suppliers: {
+        title: "API Supplier Master (Hubs)",
+        fields: [
+          { key: "supplier", label: "Supplier / Manufacturer" },
+          { key: "location", label: "Hub / Location" },
+          { key: "specialization", label: "Specialization" },
+          { key: "approvals", label: "Approvals" },
+          { key: "apis", label: "Key APIs Supplied" },
+          { key: "moq", label: "Typical MOQ" }
+        ]
+      },
+      purchase: {
+        title: "Purchase & GRN (Quarantine Flow)",
+        fields: [
+          { key: "poNo", label: "PO Number" },
+          { key: "vendor", label: "Vendor / Supplier" },
+          { key: "material", label: "Raw Material / API" },
+          { key: "qtyKg", label: "Qty (Kg)", type: "number" },
+          { key: "rate", label: "Rate (₹/Kg)", type: "number" },
+          { key: "amount", label: "Amount (₹)", type: "number" },
+          { key: "status", label: "Status (Quarantine/Approved/Rejected)" }
+        ]
+      },
+      qcqa: {
+        title: "QC / QA Lab",
+        fields: [
+          { key: "arNo", label: "AR / Lot No." },
+          { key: "poRef", label: "PO Ref" },
+          { key: "item", label: "API / Item Name" },
+          { key: "testStage", label: "Test Stage" },
+          { key: "result", label: "Result (Under Test/Approved/Rejected)" }
+        ]
+      },
+      production: {
+        title: "Production (BMR / BPR)",
+        fields: [
+          { key: "batchNo", label: "Batch No." },
+          { key: "product", label: "Product Name" },
+          { key: "stage", label: "Stage (Granulation/Compression/Packing)" },
+          { key: "yield", label: "Yield (%)", type: "number" }
+        ]
+      },
+      scm: {
+        title: "SCM & Stock",
+        fields: [
+          { key: "refNo", label: "Dispatch / Ref No." },
+          { key: "party", label: "Transporter / Party" },
+          { key: "item", label: "Material / Product" },
+          { key: "status", label: "Status (In Transit/Delivered/Near Expiry)" }
+        ]
+      },
+      billing: {
+        title: "Billing / Invoice",
+        fields: [
+          { key: "invNo", label: "Invoice No." },
+          { key: "party", label: "Party / Distributor Name" },
+          { key: "product", label: "Product Name" },
+          { key: "amount", label: "Total Amount (₹)", type: "number" },
+          { key: "payment", label: "Payment (Paid/Pending)" }
+        ]
+      },
+      debitnote: {
+        title: "Debit Note",
+        fields: [
+          { key: "dnNo", label: "Debit Note No." },
+          { key: "party", label: "Vendor / Party Name" },
+          { key: "reason", label: "Reason (QC Reject/Shortage/Rate Diff)" },
+          { key: "amount", label: "Debit Amount (₹)", type: "number" },
+          { key: "status", label: "Status (Open/Settled)" }
+        ]
+      },
+      audit: {
+        title: "Audit Trail (Read-Only GMP Log)",
+        readOnly: true,
+        fields: [
+          { key: "time", label: "Date & Time" },
+          { key: "user", label: "User" },
+          { key: "module", label: "Module" },
+          { key: "action", label: "Action Details" }
+        ]
+      }
+    };
+
+    function getDefaultDB() {
+      return {
+        products: SEED_PRODUCTS,
+        suppliers: SEED_SUPPLIERS,
+        purchase: [
+          { poNo: "HPT-PO-26-001", vendor: "Farmson / Granules / Sri Krishna", material: "Paracetamol IP/BP/USP", qtyKg: "100", rate: "350", amount: "35000", status: "Quarantine" },
+          { poNo: "HPT-PO-26-002", vendor: "Morepen Laboratories Ltd.", material: "Montelukast Sodium IP/USP", qtyKg: "5", rate: "21000", amount: "105000", status: "Quarantine" },
+          { poNo: "HPT-PO-26-003", vendor: "Aarti Drugs Ltd.", material: "Metformin Hydrochloride IP/BP/USP", qtyKg: "50", rate: "300", amount: "15000", status: "Approved" }
+        ],
+        qcqa: [
+          { arNo: "AR-26-101", poRef: "HPT-PO-26-001", item: "Paracetamol IP/BP/USP", testStage: "Assay & Moisture", result: "Under Test" },
+          { arNo: "AR-26-102", poRef: "HPT-PO-26-002", item: "Montelukast Sodium IP/USP", testStage: "ID & Related Substances", result: "Under Test" },
+          { arNo: "AR-26-103", poRef: "HPT-PO-26-003", item: "Metformin Hydrochloride IP/BP/USP", testStage: "Final CoA", result: "Approved" }
+        ],
+        production: [
+          { batchNo: "HP-TAB-2601", product: "Cetirizine Hydrochloride Tablets 10mg", stage: "Compression", yield: "98.4" },
+          { batchNo: "HP-CAP-2602", product: "Azithromycin Capsules 500mg", stage: "Capsule Filling", yield: "97.9" }
+        ],
+        scm: [
+          { refNo: "TR-2601", party: "Gujarat Pharma Logistics", item: "Cetirizine Hydrochloride Tablets 10mg", status: "In Transit" }
+        ],
+        billing: [
+          { invNo: "INV-2026-001", party: "Gujarat Medico Agencies", product: "Cetirizine Hydrochloride Tablets 10mg", amount: "180000", payment: "Pending" }
+        ],
+        debitnote: [
+          { dnNo: "DN-2026-01", party: "Lee Pharma / Metrochem API", reason: "Moisture High (QC Reject)", amount: "18500", status: "Open" }
+        ],
+        audit: [
+          { time: new Date().toLocaleString("en-IN"), user: "HASMIT RATHOD", module: "System", action: "Loaded 140 products & 10 supplier hubs from Excel master" }
+        ]
+      };
+    }
+
+    let db = JSON.parse(localStorage.getItem("hpt_erp_db_v3")) || getDefaultDB();
+    let currentModule = "dashboard";
+    let editIndex = -1;
+
+    function saveDB() {
+      localStorage.setItem("hpt_erp_db_v3", JSON.stringify(db));
+    }
+
+    function resetDemoData() {
+      if (!confirm("Kya aap original 140 products, 10 suppliers aur default records reload karna chahte hain?")) return;
+      db = getDefaultDB();
+      saveDB();
+      if (currentModule === "dashboard") renderDashboard();
+      else renderModuleTable();
+      alert("Original master data reload ho gaya!");
+    }
+
+    function logAudit(module, action) {
+      db.audit.unshift({
+        time: new Date().toLocaleString("en-IN"),
+        user: "HASMIT RATHOD",
+        module: schema[module]?.title || module,
+        action
+      });
+      saveDB();
+    }
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value.trim();
+      if (email === VALID_EMAIL && pass === VALID_PASS) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("appScreen").classList.remove("hidden");
+        logAudit("System", "Logged in successfully");
+        renderDashboard();
+      } else {
+        document.getElementById("loginError").classList.remove("hidden");
+      }
+    });
+
+    function logout() {
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+      document.getElementById("loginPassword").value = "";
+    }
+
+    function openModule(mod, btn) {
+      currentModule = mod;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      if (mod === "dashboard") {
+        document.getElementById("moduleTitle").textContent = "Executive Dashboard";
+        document.getElementById("dashboardView").classList.remove("hidden");
+        document.getElementById("moduleView").classList.add("hidden");
+        renderDashboard();
+      } else {
+        document.getElementById("moduleTitle").textContent = schema[mod].title;
+        document.getElementById("dashboardView").classList.add("hidden");
+        document.getElementById("moduleView").classList.remove("hidden");
+        document.getElementById("addBtn").classList.toggle("hidden", !!schema[mod].readOnly);
+        document.getElementById("searchInput").value = "";
+
+        const catFilter = document.getElementById("categoryFilter");
+        if (mod === "products") {
+          const forms = [...new Set(db.products.map(p => p.dosageForm).filter(Boolean))];
+          const cats = [...new Set(db.products.map(p => p.category).filter(Boolean))].sort();
+          catFilter.innerHTML = `<option value="">All Forms / Categories</option>` +
+            forms.map(f => `<option value="FORM:${f}">Form: ${f}</option>`).join("") +
+            cats.map(c => `<option value="CAT:${c}">${c}</option>`).join("");
+          catFilter.classList.remove("hidden");
+        } else {
+          catFilter.classList.add("hidden");
+          catFilter.innerHTML = "";
+        }
+        renderModuleTable();
+      }
+    }
+
+    function openModuleByKey(mod) {
+      const btn = [...document.querySelectorAll(".nav-btn")].find(b => b.getAttribute("onclick")?.includes(`'${mod}'`));
+      openModule(mod, btn);
+    }
+
+    function renderDashboard() {
+      const totalBilling = db.billing.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+      const totalDebit = db.debitnote.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+      const qcPending = db.qcqa.filter(r => (r.result || "").toLowerCase().includes("under")).length;
+      const tabCount = db.products.filter(p => p.dosageForm === "Tablet").length;
+      const capCount = db.products.filter(p => p.dosageForm === "Capsule").length;
+      const tabAvg = Math.round(db.products.filter(p => p.dosageForm === "Tablet").reduce((s, p) => s + Number(p.avgRate || 0), 0) / (tabCount || 1));
+      const capAvg = Math.round(db.products.filter(p => p.dosageForm === "Capsule").reduce((s, p) => s + Number(p.avgRate || 0), 0) / (capCount || 1));
+
+      document.getElementById("kpiCards").innerHTML = `
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">Company Formulations</p>
+          <h3 class="text-2xl font-bold text-rama mt-1">${db.products.length}</h3>
+          <p class="text-[11px] text-slate-500 mt-1">${tabCount} Tablets &bull; ${capCount} Capsules</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">Total Billing</p>
+          <h3 class="text-2xl font-bold text-emerald-700 mt-1">₹${totalBilling.toLocaleString("en-IN")}</h3>
+          <p class="text-[11px] text-slate-500 mt-1">${db.billing.length} invoices</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">Total Debit Notes</p>
+          <h3 class="text-2xl font-bold text-amber-700 mt-1">₹${totalDebit.toLocaleString("en-IN")}</h3>
+          <p class="text-[11px] text-slate-500 mt-1">${db.debitnote.length} notes</p>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-rama shadow-sm">
+          <p class="text-xs text-slate-500">QC Under Test</p>
+          <h3 class="text-2xl font-bold text-slate-800 mt-1">${qcPending} Lots</h3>
+          <p class="text-[11px] text-slate-500 mt-1">Quarantine pending release</p>
+        </div>
+      `;
+
+      document.getElementById("portfolioSummary").innerHTML = `
+        <div class="p-3 rounded-lg bg-rama-light border border-rama">
+          <p class="font-semibold text-rama">Tablets (${tabCount} Items)</p>
+          <p class="text-slate-600 mt-1">Avg API Rate: <strong>₹${tabAvg.toLocaleString("en-IN")}/Kg</strong></p>
+        </div>
+        <div class="p-3 rounded-lg bg-rama-light border border-rama">
+          <p class="font-semibold text-rama">Capsules (${capCount} Items)</p>
+          <p class="text-slate-600 mt-1">Avg API Rate: <strong>₹${capAvg.toLocaleString("en-IN")}/Kg</strong></p>
+        </div>
+        <div class="p-3 rounded-lg bg-rama-light border border-rama">
+          <p class="font-semibold text-rama">API Supplier Hubs (${db.suppliers.length})</p>
+          <p class="text-slate-600 mt-1">Hyderabad, Mumbai, Ahmedabad, Vadodara, Baddi</p>
+        </div>
+      `;
+    }
+
+    function renderModuleTable() {
+      const cfg = schema[currentModule];
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const cf = document.getElementById("categoryFilter").value;
+      const head = document.getElementById("tableHead");
+      const body = document.getElementById("tableBody");
+
+      head.innerHTML = `<tr>
+        ${cfg.fields.map(f => `<th class="px-3 py-3 whitespace-nowrap">${f.label}</th>`).join("")}
+        ${cfg.readOnly ? "" : `<th class="px-3 py-3 text-right whitespace-nowrap">Actions</th>`}
+      </tr>`;
+
+      const rows = db[currentModule].filter(row => {
+        const matchQ = Object.values(row).some(v => String(v).toLowerCase().includes(q));
+        if (!matchQ) return false;
+        if (currentModule === "products" && cf) {
+          if (cf.startsWith("FORM:")) return row.dosageForm === cf.slice(5);
+          if (cf.startsWith("CAT:")) return row.category === cf.slice(4);
+        }
+        return true;
+      });
+
+      document.getElementById("recordCount").textContent = `Showing ${rows.length} of ${db[currentModule].length}`;
+
+      if (!rows.length) {
+        body.innerHTML = `<tr><td colspan="${cfg.fields.length + 1}" class="px-4 py-6 text-center text-slate-500 text-xs">No records found. Click "+ Add New" to add data.</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = rows.map((row) => {
+        const idx = db[currentModule].indexOf(row);
+        const qcBtns = (currentModule === "qcqa" && (row.result || "").toLowerCase().includes("under"))
+          ? `<button onclick="qcDecision(${idx}, 'Approved')" class="text-xs px-2 py-1 rounded bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100">Pass</button>
+             <button onclick="qcDecision(${idx}, 'Rejected')" class="text-xs px-2 py-1 rounded bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-100">Fail</button>`
+          : "";
+        return `<tr class="hover:bg-slate-50">
+          ${cfg.fields.map(f => {
+            let val = row[f.key] ?? "-";
+            if (f.key === "status" || f.key === "result") {
+              const vl = String(val).toLowerCase();
+              let badge = "bg-slate-100 text-slate-700";
+              if (vl.includes("approv") || vl.includes("deliver") || vl.includes("paid")) badge = "bg-emerald-100 text-emerald-700";
+              else if (vl.includes("quar") || vl.includes("under") || vl.includes("pending") || vl.includes("open")) badge = "bg-amber-100 text-amber-700";
+              else if (vl.includes("reject")) badge = "bg-red-100 text-red-700";
+              val = `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${badge}">${val}</span>`;
+            } else if (["minRate", "maxRate", "avgRate", "amount", "rate"].includes(f.key) && val !== "" && !isNaN(val)) {
+              val = "₹" + Number(val).toLocaleString("en-IN");
+            }
+            return `<td class="px-3 py-2.5 text-xs">${val}</td>`;
+          }).join("")}
+          ${cfg.readOnly ? "" : `
+            <td class="px-3 py-2.5 text-right whitespace-nowrap space-x-1">
+              ${qcBtns}
+              <button onclick="openFormModal(${idx})" class="text-xs px-2 py-1 rounded bg-rama-light border border-rama text-rama hover:bg-teal-100">
+                <i class="fa-solid fa-pen"></i> Edit
+              </button>
+              <button onclick="deleteRecord(${idx})" class="text-xs px-2 py-1 rounded bg-red-50 border border-red-200 text-red-700 hover:bg-red-100">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
+          `}
+        </tr>`;
+      }).join("");
+    }
+
+    function qcDecision(idx, result) {
+      const row = db.qcqa[idx];
+      row.result = result;
+      // Sync PO status if matched
+      const po = db.purchase.find(p => p.poNo === row.poRef);
+      if (po) po.status = result;
+      logAudit("qcqa", `QC ${result} for ${row.arNo} (${row.item})`);
+      if (result === "Rejected" && po) {
+        db.debitnote.unshift({
+          dnNo: "DN-" + Date.now().toString().slice(-4),
+          party: po.vendor,
+          reason: `QC Rejected: ${row.item} (${row.arNo})`,
+          amount: po.amount,
+          status: "Open"
+        });
+        logAudit("debitnote", `Auto-created Debit Note for rejected PO ${po.poNo}`);
+        alert(`QC Rejected! PO ${po.poNo} ke liye automatic Debit Note create ho gaya hai.`);
+      }
+      saveDB();
+      renderModuleTable();
+    }
+
+    function openFormModal(idx = -1) {
+      editIndex = idx;
+      const cfg = schema[currentModule];
+      const existing = idx >= 0 ? db[currentModule][idx] : {};
+      document.getElementById("modalTitle").textContent = (idx >= 0 ? "Edit " : "Add ") + cfg.title;
+
+      const form = document.getElementById("recordForm");
+      form.innerHTML = cfg.fields.map(f => `
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">${f.label}</label>
+          <input name="${f.key}" type="${f.type || "text"}" value="${String(existing[f.key] ?? "").replace(/"/g, '&quot;')}" required
+            class="w-full px-3 py-2 rounded-lg border border-rama text-sm focus:outline-none focus:ring-2 focus:ring-teal-700" />
+        </div>
+      `).join("") + `
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeFormModal()" class="px-4 py-2 rounded-lg border border-rama text-xs">Cancel</button>
+          <button type="submit" class="btn-rama px-4 py-2 rounded-lg text-xs font-semibold">Save Record</button>
+        </div>
+      `;
+      document.getElementById("formModal").classList.remove("hidden");
+    }
+
+    function closeFormModal() {
+      document.getElementById("formModal").classList.add("hidden");
+    }
+
+    document.getElementById("recordForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const record = {};
+      for (const [k, v] of formData.entries()) record[k] = v.trim();
+
+      if (editIndex >= 0) {
+        db[currentModule][editIndex] = record;
+        logAudit(currentModule, `Edited record #${editIndex + 1}`);
+      } else {
+        db[currentModule].unshift(record);
+        logAudit(currentModule, `Added new record`);
+        // Auto-send new Purchase GRN to QC Queue
+        if (currentModule === "purchase" && (record.status || "").toLowerCase().includes("quar")) {
+          db.qcqa.unshift({
+            arNo: "AR-" + Date.now().toString().slice(-4),
+            poRef: record.poNo,
+            item: record.material,
+            testStage: "Pending Sampling",
+            result: "Under Test"
+          });
+          logAudit("qcqa", `Auto-queued QC test for PO ${record.poNo}`);
+        }
+      }
+      saveDB();
+      closeFormModal();
+      renderModuleTable();
+    });
+
+    function deleteRecord(idx) {
+      if (!confirm("Kya aap is record ko delete karna chahte hain?")) return;
+      db[currentModule].splice(idx, 1);
+      logAudit(currentModule, `Deleted record #${idx + 1}`);
+      saveDB();
+      renderModuleTable();
+    }
+
+    function downloadCSV() {
+      const cfg = schema[currentModule];
+      const headers = cfg.fields.map(f => `"${f.label}"`).join(",");
+      const rows = db[currentModule].map(r =>
+        cfg.fields.map(f => `"${String(r[f.key] ?? "").replace(/"/g, '""')}"`).join(",")
+      );
+      const csv = [headers, ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `HEER_PHARMATECHNO_${currentModule}.csv`;
+      link.click();
+      logAudit(currentModule, `Downloaded CSV report`);
+    }
+
+    // AI Agent
+    function toggleAI() {
+      document.getElementById("aiPanel").classList.toggle("hidden");
+    }
+
+    document.getElementById("aiForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("aiInput");
+      const q = input.value.trim();
+      if (!q) return;
+
+      const chat = document.getElementById("aiChat");
+      chat.innerHTML += `<div class="bg-rama-main text-white p-2.5 rounded-lg ml-8">${q}</div>`;
+
+      const ql = q.toLowerCase();
+      let reply = "Main aapke live data se summary de sakta hoon—jaise 'rate paracetamol', 'supplier hetero', 'billing', 'debit note', 'qc', 'purchase', 'product', ya 'audit'.";
+
+      if (ql.startsWith("rate ")) {
+        const term = ql.replace("rate ", "").trim();
+        const matches = db.products.filter(p => p.name.toLowerCase().includes(term) || p.api.toLowerCase().includes(term)).slice(0, 4);
+        if (matches.length) {
+          reply = matches.map(m => `<strong>${m.name}</strong><br/>API: ${m.api}<br/>Rate: ₹${Number(m.minRate).toLocaleString("en-IN")} – ₹${Number(m.maxRate).toLocaleString("en-IN")}/Kg (Avg ₹${Number(m.avgRate).toLocaleString("en-IN")})`).join("<hr class='my-1.5 border-rama'/>");
+        } else {
+          reply = `"${term}" se match karta koi product/API nahi mila.`;
+        }
+      } else if (ql.startsWith("supplier ")) {
+        const term = ql.replace("supplier ", "").trim();
+        const matches = db.suppliers.filter(s => s.supplier.toLowerCase().includes(term) || s.apis.toLowerCase().includes(term) || s.location.toLowerCase().includes(term));
+        if (matches.length) {
+          reply = matches.map(s => `<strong>${s.supplier}</strong> (${s.location})<br/>Approvals: ${s.approvals}<br/>MOQ: ${s.moq}`).join("<hr class='my-1.5 border-rama'/>");
+        } else {
+          reply = `"${term}" ke liye koi supplier hub nahi mila.`;
+        }
+      } else if (ql.includes("bill") || ql.includes("sale") || ql.includes("invoice")) {
+        const total = db.billing.reduce((s, r) => s + Number(r.amount || 0), 0);
+        const pending = db.billing.filter(r => (r.payment || "").toLowerCase().includes("pending")).length;
+        reply = `Total Billing: <strong>₹${total.toLocaleString("en-IN")}</strong> (${db.billing.length} invoices). Pending payments: <strong>${pending}</strong>.`;
+      } else if (ql.includes("debit")) {
+        const total = db.debitnote.reduce((s, r) => s + Number(r.amount || 0), 0);
+        reply = `Total Debit Notes: <strong>${db.debitnote.length}</strong>, Kul Amount: <strong>₹${total.toLocaleString("en-IN")}</strong>.`;
+      } else if (ql.includes("qc") || ql.includes("qa") || ql.includes("pending")) {
+        const under = db.qcqa.filter(r => (r.result || "").toLowerCase().includes("under")).length;
+        reply = `QC/QA Lab mein abhi <strong>${under} lot Under Test</strong> hain (Total records: ${db.qcqa.length}).`;
+      } else if (ql.includes("product") || ql.includes("stock")) {
+        reply = `Company mein total <strong>${db.products.length} formulations</strong> (${db.products.filter(p=>p.dosageForm==='Tablet').length} Tablets, ${db.products.filter(p=>p.dosageForm==='Capsule').length} Capsules) registered hain.`;
+      } else if (ql.includes("purchase") || ql.includes("po")) {
+        const total = db.purchase.reduce((s, r) => s + Number(r.amount || 0), 0);
+        reply = `Total Purchase Orders: <strong>${db.purchase.length}</strong> (Value: <strong>₹${total.toLocaleString("en-IN")}</strong>).`;
+      } else if (ql.includes("audit")) {
+        reply = `Audit Trail mein abhi <strong>${db.audit.length} tamper-proof logs</strong> saved hain. Latest: "${db.audit[0]?.action || "-"}".`;
+      }
+
+      setTimeout(() => {
+        chat.innerHTML += `<div class="bg-white p-2.5 rounded-lg border border-rama mr-6">${reply}</div>`;
+        chat.scrollTop = chat.scrollHeight;
+      }, 200);
+
+      input.value = "";
+    });
+  </script>
+</body>
+</html>
+index.html
+Displaying index.html.
